@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Truy Cập Bị Từ Chối";
+}
+
+<div class="container text-center py-5">
+    <h1 class="display-4 text-danger">403 - TRUY CẬP BỊ TỪ CHỐI</h1>
+    <p class="lead">Bạn không có quyền truy cập vào tài nguyên này.</p>
+
+    @* Nếu người dùng đăng nhập, hiển thị thông tin về Role của họ *@
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <p class="mt-4">
+            Tài khoản của bạn (**@User.Identity.Name**) không có đủ quyền.
+        </p>
+    }
+    else
+    {
+        <p class="mt-4">
+            Vui lòng <a asp-area="" asp-controller="Account" asp-action="Login">đăng nhập</a> với tài khoản có quyền truy cập.
+        </p>
+    }
+
+    @* Nút quay lại trang chủ Admin nếu đang ở Admin Area *@
+    @if (Context.Request.Path.StartsWithSegments("/Admin"))
+    {
+        <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-dark mt-3">
+            Quay lại Trang Quản trị
+        </a>
+    }
+    else
+    {
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-dark mt-3">
+            Quay lại Trang Chủ
+        </a>
+    }
+</div>

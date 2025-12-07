@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+
+        /* ... CSS giữ nguyên ... */
+                body {
+                        font-family: 'Inter', sans-serif;
+
+        }
+
+                .required-label::after {
+                        content: "*";
+                        color: #ef4444;
+                        margin-left: 0.25rem;
+
+        }
+
+                .hover-underline-black:hover {
+                        color: #000000;
+                        text-decoration-line: underline;
+                        text-decoration-color: #000000;
+
+        }
+
+                .btn-hover:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+        }
+
+                .field-validation-error {
+                        color: #ef4444;
+                        font-size: 0.75rem;
+                        margin-top: 0.25rem;
+                        display: block;
+
+        }
+
+                .input-validation-error {
+                        border-color: #ef4444 !important;
+                        background-color: #fef2f2 !important;
+
+        }
+
+
+    </style>
+</head>
+
+<body class="bg-gray-50 flex flex-col items-center min-h-screen">
+
+    <header class="w-full bg-white px-8 py-4 border-b border-gray-200 fixed top-0 left-0 z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                @* [ĐÃ SỬA] Đảm bảo đường dẫn logo là chính xác *@
+                <img src="/images/logo/livestyle_logo.png" alt="livestyle Logo 1" style="height: 35px; margin-right: 8px;" />
+                <img src="/images/logo/livestyle_logo1.png" alt="livestyle Logo 2" style="height: 35px;" />
+            </a>
+        </div>
+    </header>
+
+    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-xl p-8 flex mt-28 mb-8" id="main-container">
+        <div class="w-full flex">
+            <div class="w-full md:w-1/2 p-4 md:pr-12">
+                <div class="text-left mb-6">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">ĐĂNG NHẬP</h1>
+                    <p class="text-gray-500 text-sm">Đăng nhập bằng địa chỉ email và mật khẩu của bạn.</p>
+                </div>
+
+                <div id="generalMessageContainer"></div>
+                <form id="loginForm" class="space-y-4" asp-controller="Account" asp-action="Login" method="post">
+                    <div>
+                        <label for="email" class="block text-sm font-bold text-gray-700 mb-1 required-label">ĐỊA CHỈ EMAIL</label>
+                        <input type="email" id="email" name="email" placeholder="Nhập email hợp lệ" required aria-label="Địa chỉ email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-bold text-gray-700 mb-1 required-label">MẬT KHẨU</label>
+                        <div class="relative">
+                            <input type="password" id="password" name="password" placeholder="Mật khẩu" required aria-label="Mật khẩu" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <input id="show-password-checkbox" name="show-password-checkbox" type="checkbox" aria-label="Hiển thị mật khẩu" class="h-4 w-4 text-gray-800 focus:ring-blue-500 border-gray-300 rounded">
+                            <label for="show-password-checkbox" class="ml-2 block text-sm text-gray-900">Hiển thị mật khẩu</label>
+                        </div>
+                        <a asp-controller="Home" asp-action="HelpAndLegal" asp-fragment="legal-terms" class="block text-sm font-medium text-gray-700 hover-underline-black transition-colors duration-200">ĐIỀU KHOẢN SỬ DỤNG</a>
+                        <a asp-controller="Home" asp-action="HelpAndLegal" asp-fragment="legal-privacy" class="block text-sm font-medium text-gray-700 hover-underline-black transition-colors duration-200">CHÍNH SÁCH BẢO MẬT</a>
+                    </div>
+
+                    <button type="submit"
+                                          id="loginButton"
+                                          class="w-full py-3 px-4 rounded-xl shadow-md text-lg font-semibold text-white bg-gray-800 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-600 transition-all duration-300 btn-hover flex items-center justify-center">
+                        ĐĂNG NHẬP
+                    </button>
+                    <div class="mt-4 text-center">
+                        <a asp-controller="Account" asp-action="ForgotPassword">Quên mật khẩu?</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="w-full md:w-1/2 p-4 md:pl-12 border-l border-gray-200 flex flex-col justify-center">
+                <div class="text-left mb-6">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">TẠO MỘT TÀI KHOẢN</h1>
+                </div>
+                <div class="space-y-4">
+                    <p class="text-gray-500">Hãy tạo tài khoản ngay! Bạn có thể nhận được các dịch vụ đặc biệt cho riêng bạn như kiểm tra lịch sử mua hàng và nhận phiếu giảm giá cho thành viên. Đăng ký miễn phí ngay hôm nay!</p>
+                    <a href="/Account/Register" class="w-full py-3 px-4 text-center rounded-xl shadow-md text-lg font-semibold text-white bg-gray-800 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-600 transition-all duration-300 btn-hover inline-block">
+                        TẠO TÀI KHOẢN
+                    </a>
+                </div>
+                <div class="mt-4 text-center">
+                    <a asp-controller="Account" asp-action="ForgotPassword">Quên mật khẩu?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* [ĐÃ CHUYỂN] Chuyển CDN JQuery xuống cuối body *@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script>
+        // ... JavaScript giữ nguyên ...
+        $(document).ready(function () {
+            var passwordInput = document.getElementById('password');
+            var showPasswordCheckbox = document.getElementById('show-password-checkbox');
+            var loginForm = $('#loginForm');
+            var loginButton = $('#loginButton');
+
+            var emailInput = $('#email');
+            var passwordField = $('#password');
+            var messageContainer = $('#generalMessageContainer');
+
+            // --- HÀM HỖ TRỢ HIỂN THỊ TRẠNG THÁI ---
+
+            // HÀM SETLOADING ĐÃ ĐƯỢC LÀM SẠCH VÀ CHỈ DÙNG THAO TÁC JQUERY
+            function setLoading(isLoading) {
+                if (isLoading) {
+                    messageContainer.empty();
+                    loginButton.prop('disabled', true).addClass('opacity-75 cursor-not-allowed');
+                    // Hiển thị loading text/spinner
+                    loginButton.html('<i class="fas fa-spinner fa-spin mr-2"></i> ĐANG ĐĂNG NHẬP...');
+                } else {
+                    loginButton.prop('disabled', false).removeClass('opacity-75 cursor-not-allowed');
+                    // Khôi phục text mặc định
+                    loginButton.html('ĐĂNG NHẬP');
+                }
+            }
+
+            function displayMessage(isSuccess, message) {
+                var alertClass = isSuccess
+                    ? 'text-green-600 border border-green-200 bg-green-50'
+                    : 'text-red-600 border border-red-200 bg-red-50';
+                var icon = isSuccess ? '✔' : '⚠️';
+                var html = '<div class="mb-4 font-medium text-sm p-3 rounded-xl ' + alertClass + '">' +
+                            icon + ' ' + message +
+                           '</div>';
+                messageContainer.html(html);
+            }
+
+            // --- VALIDATION & CHUYỂN ĐỔI ---
+
+            function isValidEmail(email) {
+                var re = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+                return re.test(email);
+            }
+
+            function validateForm(email, password) {
+                var isValid = true;
+                $('.field-validation-error').remove();
+                $('.input-validation-error').removeClass('input-validation-error');
+
+                if (!email) {
+                    emailInput.addClass('input-validation-error').after('<span class="field-validation-error">Email là bắt buộc.</span>');
+                    isValid = false;
+                } else if (!isValidEmail(email)) {
+                    emailInput.addClass('input-validation-error').after('<span class="field-validation-error">Email không hợp lệ.</span>');
+                    isValid = false;
+                }
+
+                if (!password) {
+                    passwordField.addClass('input-validation-error').after('<span class="field-validation-error">Mật khẩu là bắt buộc.</span>');
+                    isValid = false;
+                }
+
+                // Nếu validation thất bại, kích hoạt lại nút (phòng block)
+                if (!isValid) {
+                    setLoading(false);
+                }
+
+                return isValid;
+            }
+
+            // Hiển thị/Ẩn mật khẩu
+            if (showPasswordCheckbox && passwordInput) {
+                showPasswordCheckbox.addEventListener('change', function () {
+                    passwordInput.type = showPasswordCheckbox.checked ? 'text' : 'password';
+                });
+            }
+
+            // --- XỬ LÝ FORM SUBMIT (AJAX) ---
+
+            if (loginForm.length) {
+                loginForm.on('submit', function (e) {
+                    e.preventDefault();
+
+                    var email = emailInput.val();
+                    var password = passwordField.val();
+                    // Lấy returnUrl từ URL hoặc input ẩn nếu có (không thấy trong HTML này, nhưng cần thiết cho LoginViewModel)
+                    var returnUrl = '@ViewData["ReturnUrl"]' || '';
+
+                    if (!validateForm(email, password)) {
+                        return;
+                    }
+
+                    setLoading(true);
+
+                    // Gửi dữ liệu dưới dạng JSON
+                    $.ajax({
+                        // ⭐ DÒNG ĐÃ SỬA: Trỏ đến Action LoginAjax mới để xử lý JSON
+                        url: '@Url.Action("LoginAjax", "Account")',
+                        type: 'POST',
+                        contentType: 'application/json',
+                        // Tạo object JSON bao gồm cả ReturnUrl
+                        data: JSON.stringify({
+                            Email: email,
+                            Password: password,
+                            ReturnUrl: returnUrl,
+                            RememberMe: false // Giả định không có checkbox RememberMe nên đặt là false
+                        }),
+                        dataType: 'json',
+                        success: function (response) {
+                            if (response.success) {
+                                displayMessage(true, response.message || 'Đăng nhập thành công! Đang chuyển hướng...');
+                                setTimeout(function() {
+                                    window.location.href = response.redirectUrl; // CHUYỂN VỀ TRANG CHỦ
+                                }, 500);
+                            } else {
+                                displayMessage(false, response.message || 'Lỗi đăng nhập không xác định. Vui lòng thử lại.');
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            let errorMessage = 'Lỗi kết nối hoặc hệ thống không xác định.';
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMessage = xhr.responseJSON.message;
+                            }
+                            else if (xhr.status === 400 || xhr.status === 401) {
+                                errorMessage = 'Email hoặc mật khẩu không đúng.';
+                            } else if (status === 'parsererror') {
+                                errorMessage = 'Lỗi định dạng phản hồi từ máy chủ.';
+                            }
+                            displayMessage(false, errorMessage);
+                            console.error('AJAX Error:', { status: status, error: error, responseText: xhr.responseText });
+                        },
+                        // ĐẢM BẢO NÚT LUÔN ĐƯỢC KÍCH HOẠT LẠI (THÀNH CÔNG HAY LỖI ĐỀU CHẠY)
+                        complete: function () {
+                            setLoading(false);
+                        }
+                    });
+                });
+            }
+
+            // KÍCH HOẠT LẠI NÚT KHI TẢI XONG
+            setLoading(false);
+        });
+    </script>
+</body>
+</html>

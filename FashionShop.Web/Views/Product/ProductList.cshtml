@@ -1,0 +1,666 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Áo Thun";
+}
+
+<!-- Main Header with Logo and Icons -->
+<header class="new-header">
+    <div class="new-main-header container-fluid">
+        <div class="d-flex align-items-center gap-4">
+            <a href="/" class="logo-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Uniqlo_logo.svg/1200px-Uniqlo_logo.svg.png" alt="Uniqlo Logo" class="brand-logo" />
+            </a>
+            <nav class="main-nav d-none d-lg-flex">
+                <a href="#" class="main-nav-link">Tất cả ÁO THUN, ÁO NỈ & ÁO GIÁ LÔNG CỪU</a>
+                <a href="#" class="main-nav-link active">Áo Thun</a>
+                <a href="#" class="main-nav-link">UT: Áo Thun In Họa Tiết</a>
+                <a href="#" class="main-nav-link">Áo Nỉ & Hoodie</a>
+                <a href="#" class="main-nav-link">Áo Giá Lông Cừu</a>
+                <a href="#" class="main-nav-link">PEACE FOR ALL</a>
+            </nav>
+        </div>
+        <ul class="navbar-nav flex-row align-items-center gap-3">
+            <li class="nav-item">
+                <a class="nav-link icon-link" href="#"><i class="fas fa-globe"></i></a>
+            </li>
+            <li class="nav-item position-relative">
+                <a class="nav-link icon-link" href="#">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge-dot">2</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link icon-link" href="#"><i class="fas fa-shopping-bag"></i></a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <button class="filter-toggle-btn">
+            <i class="fas fa-sliders-h"></i>
+        </button>
+        <div class="filter-pills">
+            <button class="filter-pill">Danh mục <i class="fas fa-chevron-down"></i></button>
+            <button class="filter-pill">Chương trình khuyến mãi <i class="fas fa-chevron-down"></i></button>
+            <button class="filter-pill">Kích cỡ <i class="fas fa-chevron-down"></i></button>
+            <button class="filter-pill">Màu sắc <i class="fas fa-chevron-down"></i></button>
+            <button class="filter-pill">Giá <i class="fas fa-chevron-down"></i></button>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Banner -->
+<div class="hero-banner">
+    <img src="https://placehold.co/1920x400/f5f5f5/333333?text=XEM+SAN+PHAM" alt="Banner" class="banner-img" />
+    <button class="banner-cta">XEM SẢN PHẨM</button>
+</div>
+
+<div class="product-list-container container-fluid">
+    <!-- Breadcrumb and Title Section -->
+    <div class="breadcrumb-section">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Trang chủ</a></li>
+                <li class="breadcrumb-item active">Áo Thun</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid-modern">
+        <!-- Product Card 1 -->
+        <div class="product-card-modern">
+            <div class="product-image-wrapper">
+                <img src="https://placehold.co/400x500/ffc0e0/ffffff?text=Pink+Tee" class="product-image" alt="Áo Thun Milano">
+                <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <div class="product-colors">
+                    <span class="color-dot" style="background-color: #ffc0e0;"></span>
+                    <span class="color-dot" style="background-color: #e0e0e0;"></span>
+                    <span class="color-dot" style="background-color: #4a4a4a;"></span>
+                    <span class="color-dot" style="background-color: #2c3e50;"></span>
+                </div>
+                <div class="product-label">NAM</div>
+                <div class="product-size">XS-XXL</div>
+                <h3 class="product-name">Áo Thun Milano Vải Gân Cổ Thể Giặt Máy</h3>
+                <div class="product-price-wrapper">
+                    <span class="product-price">588.000 VND</span>
+                    <span class="product-badge">New Color</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="product-card-modern">
+            <div class="product-image-wrapper">
+                <img src="https://placehold.co/400x500/d4c5b0/ffffff?text=Beige+Tee" class="product-image" alt="Áo Thun Milano">
+                <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <div class="product-colors">
+                    <span class="color-dot" style="background-color: #4a4a4a;"></span>
+                    <span class="color-dot" style="background-color: #d4c5b0;"></span>
+                    <span class="color-dot" style="background-color: #2c3e50;"></span>
+                    <span class="color-dot" style="background-color: #e0e0e0;"></span>
+                </div>
+                <div class="product-label">NAM</div>
+                <div class="product-size">S-XL</div>
+                <h3 class="product-name">Áo Thun Milano Vải Gân Cổ Thể Giặt Máy</h3>
+                <div class="product-price-wrapper">
+                    <span class="product-price">588.000 VND</span>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <span>5.0</span>
+                        <span class="review-count">(63)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="product-card-modern">
+            <div class="product-image-wrapper">
+                <img src="https://placehold.co/400x500/a8b5a0/ffffff?text=Green+Tee" class="product-image" alt="Áo Thun Waffle">
+                <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <div class="product-colors">
+                    <span class="color-dot" style="background-color: #4a4a4a;"></span>
+                    <span class="color-dot" style="background-color: #8b7355;"></span>
+                    <span class="color-dot" style="background-color: #a8b5a0;"></span>
+                    <span class="color-dot" style="background-color: #e0e0e0;"></span>
+                    <span class="color-dot" style="background-color: #2c3e50;"></span>
+                </div>
+                <div class="product-label">UNISEX</div>
+                <div class="product-size">XS-XXL</div>
+                <h3 class="product-name">Áo Thun Vải Waffle Dry Có Henley</h3>
+                <div class="product-price-wrapper">
+                    <span class="product-price">391.000 VND</span>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.8</span>
+                        <span class="review-count">(462)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Card 4 -->
+        <div class="product-card-modern">
+            <div class="product-image-wrapper">
+                <img src="https://placehold.co/400x500/d4a5a0/ffffff?text=Pink+Tee" class="product-image" alt="AIRism Cotton">
+                <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <div class="product-colors">
+                    <span class="color-dot" style="background-color: #f5f5f5;"></span>
+                    <span class="color-dot" style="background-color: #e0e0e0;"></span>
+                    <span class="color-dot" style="background-color: #4a4a4a;"></span>
+                    <span class="color-dot" style="background-color: #8b4513;"></span>
+                    <span class="color-dot" style="background-color: #d4a5a0;"></span>
+                    <span class="color-dot" style="background-color: #e8c4c4;"></span>
+                    <span class="color-dot" style="background-color: #8b0000;"></span>
+                    <span class="color-dot" style="background-color: #654321;"></span>
+                    <span class="more-colors">+</span>
+                </div>
+                <div class="product-label">UNISEX</div>
+                <div class="product-size">XS-XXL</div>
+                <h3 class="product-name">AIRism Cotton Áo Thun Dáng Rộng | Tay Lỡ</h3>
+                <div class="product-price-wrapper">
+                    <span class="product-price">391.000 VND</span>
+                    <span class="product-badge new">New Color</span>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.9</span>
+                        <span class="review-count">(960+)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Card 5 -->
+        <div class="product-card-modern">
+            <div class="product-image-wrapper">
+                <img src="https://placehold.co/400x500/4a6fa5/ffffff?text=Blue+Tee" class="product-image" alt="Áo Thun Cotton">
+                <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <div class="product-colors">
+                    <span class="color-dot" style="background-color: #e0e0e0;"></span>
+                    <span class="color-dot" style="background-color: #4a4a4a;"></span>
+                    <span class="color-dot" style="background-color: #4a6fa5;"></span>
+                    <span class="color-dot" style="background-color: #2c3e50;"></span>
+                </div>
+                <div class="product-label">NAM</div>
+                <div class="product-size">XS-XXL</div>
+                <h3 class="product-name">Áo Thun Cotton Dáng Vừa</h3>
+                <div class="product-price-wrapper">
+                    <span class="product-price">294.000 VND</span>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.7</span>
+                        <span class="review-count">(325)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Card 6 -->
+        <div class="product-card-modern">
+            <div class="product-image-wrapper">
+                <img src="https://placehold.co/400x500/2c3e50/ffffff?text=Navy+Tee" class="product-image" alt="Áo Thun Supima">
+                <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <div class="product-colors">
+                    <span class="color-dot" style="background-color: #f5f5f5;"></span>
+                    <span class="color-dot" style="background-color: #4a4a4a;"></span>
+                    <span class="color-dot" style="background-color: #2c3e50;"></span>
+                    <span class="color-dot" style="background-color: #8b4513;"></span>
+                </div>
+                <div class="product-label">NAM</div>
+                <div class="product-size">XS-XXL</div>
+                <h3 class="product-name">Áo Thun Supima Cotton Cổ Tròn</h3>
+                <div class="product-price-wrapper">
+                    <span class="product-price">391.000 VND</span>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.9</span>
+                        <span class="review-count">(1.2k+)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/ProductList.js" asp-append-version="true"></script>
+}
+
+@section Styles {
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #333;
+            background-color: #fff;
+        }
+
+        /* Header Styles */
+        .new-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .new-main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 2rem;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .brand-logo {
+            height: 28px;
+            width: auto;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .main-nav-link {
+            font-size: 0.875rem;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+            .main-nav-link:hover,
+            .main-nav-link.active {
+                color: #000;
+                border-bottom-color: #000;
+            }
+
+        .icon-link {
+            color: #333;
+            font-size: 1.1rem;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+            .icon-link:hover {
+                color: #000;
+            }
+
+        .badge-dot {
+            position: absolute;
+            top: -4px;
+            right: -8px;
+            background-color: #ff4444;
+            color: white;
+            font-size: 0.625rem;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 10px;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            background-color: #fafafa;
+            padding: 0.75rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .filter-toggle-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .filter-toggle-btn:hover {
+                background-color: #f5f5f5;
+            }
+
+        .filter-pills {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .filter-pill:hover {
+                background-color: #f5f5f5;
+                border-color: #999;
+            }
+
+            .filter-pill i {
+                font-size: 0.75rem;
+            }
+
+        /* Hero Banner */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-cta {
+            position: absolute;
+            bottom: 2rem;
+            right: 4rem;
+            background-color: white;
+            color: #333;
+            border: 2px solid #333;
+            padding: 0.875rem 2.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .banner-cta:hover {
+                background-color: #333;
+                color: white;
+            }
+
+        /* Product List Container */
+        .product-list-container {
+            padding: 0 2rem 3rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb-section {
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb {
+            background: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.875rem;
+        }
+
+        .breadcrumb-item a {
+            color: #666;
+            text-decoration: none;
+        }
+
+            .breadcrumb-item a:hover {
+                color: #000;
+            }
+
+        .breadcrumb-item.active {
+            color: #333;
+        }
+
+        /* Product Grid */
+        .product-grid-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem 1.5rem;
+        }
+
+        .product-card-modern {
+            background: white;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+            .product-card-modern:hover {
+                transform: translateY(-4px);
+            }
+
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            margin-bottom: 1rem;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card-modern:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+
+            .wishlist-btn:hover {
+                background-color: #ff4444;
+                color: white;
+            }
+
+        /* Product Info */
+        .product-info {
+            padding: 0 0.5rem;
+        }
+
+        .product-colors {
+            display: flex;
+            gap: 0.375rem;
+            margin-bottom: 0.75rem;
+            align-items: center;
+        }
+
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+            .color-dot:hover {
+                transform: scale(1.15);
+            }
+
+        .more-colors {
+            font-size: 0.75rem;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .product-label {
+            font-size: 0.75rem;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-size {
+            font-size: 0.75rem;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: #333;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+            min-height: 2.8em;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .product-price {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .product-badge {
+            font-size: 0.75rem;
+            color: #666;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            background-color: #f5f5f5;
+        }
+
+            .product-badge.new {
+                background-color: #fff3cd;
+                color: #856404;
+            }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+            .product-rating i {
+                color: #ffc107;
+            }
+
+            .product-rating span {
+                color: #333;
+                font-weight: 600;
+            }
+
+        .review-count {
+            color: #999 !important;
+            font-weight: 400 !important;
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 1200px) {
+            .product-grid-modern
+
+        {
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        }
+
+        }
+
+        @@media (max-width: 768px) {
+            .main-nav
+
+        {
+            display: none;
+        }
+
+        .new-main-header {
+            padding: 0.5rem 1rem;
+        }
+
+        .filter-bar {
+            padding: 0.5rem 1rem;
+        }
+
+        .product-list-container {
+            padding: 0 1rem 2rem;
+        }
+
+        .product-grid-modern {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .banner-cta {
+            right: 1rem;
+            padding: 0.625rem 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        }
+
+        @@media (max-width: 480px) {
+            .filter-pills
+
+        {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+        }
+
+        .product-name {
+            font-size: 0.875rem;
+        }
+
+        .product-price {
+            font-size: 1rem;
+        }
+
+        }</style>
+}

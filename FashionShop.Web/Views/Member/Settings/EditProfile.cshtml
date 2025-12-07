@@ -1,0 +1,555 @@
+﻿@using FashionShop.Web.Models.ViewModels
+@model ProfileViewModel
+
+@{
+    // Yêu cầu Layout chính của trang web (Header, Footer, CSS/JS chung)
+    Layout = "_Layout";
+
+    // ⭐ Ẩn Header cũ của _Layout.cshtml ⭐
+    ViewData["HideHeader"] = true;
+
+    // Đánh dấu menu Sidebar đang hoạt động
+    ViewData["ActiveMenu"] = "Chỉnh sửa hồ sơ";
+}
+
+<style>
+    /* Member Layout Styles */
+    .member-layout-wrapper {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 100px 20px 40px;
+    }
+
+    /* ⭐ CSS CHO HEADER MỚI ⭐ */
+    .custom-member-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: white; /* Đảm bảo nền trắng */
+        box-shadow: 0 1px 10px rgba(0,0,0,0.1);
+        z-index: 1030; /* Cao hơn nội dung trang */
+        padding: 10px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .member-logo-container img {
+        height: 35px; /* Kích thước logo */
+    }
+
+    .member-dropdown-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 4px;
+        background: none;
+        border: 1px solid #ccc;
+        cursor: pointer;
+        font-size: 0.9rem;
+        color: #333;
+        transition: background-color 0.2s;
+    }
+
+        .member-dropdown-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+    /* Điều chỉnh menu dropdown */
+    .custom-member-dropdown-menu {
+        right: 0;
+        left: auto;
+        min-width: 200px;
+        padding: 10px 0;
+        border-radius: 6px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+        .custom-member-dropdown-menu .dropdown-item {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+            .custom-member-dropdown-menu .dropdown-item:hover {
+                background-color: #f3f4f6;
+            }
+            /* Style cho menu Đăng xuất */
+            .custom-member-dropdown-menu .dropdown-item.logout {
+                color: #dc3545; /* Màu đỏ */
+                border-top: 1px solid #eee;
+                margin-top: 5px;
+                padding-top: 10px;
+            }
+
+    /* CSS cho Layout Nội dung chính */
+    .member-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    .member-header-icon {
+        font-size: 1.5rem;
+        color: #6b7280;
+    }
+
+    .member-header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #111827;
+    }
+
+    .member-grid {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 30px;
+    }
+
+    /* Sidebar Menu Styles */
+    .sidebar-menu {
+        background: white;
+        border-radius: 8px;
+        padding: 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 100px;
+        align-self: start;
+    }
+
+    .menu-section {
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+        .menu-section:last-child {
+            border-bottom: none;
+        }
+
+    .menu-section-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6b7280;
+        padding: 15px 20px 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar-menu a {
+        display: block;
+        padding: 12px 20px;
+        color: #374151;
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: all 0.2s;
+        border-left: 3px solid transparent;
+    }
+
+        .sidebar-menu a:hover {
+            background-color: #f9fafb;
+            color: #000;
+        }
+
+        .sidebar-menu a.active {
+            background-color: #f3f4f6;
+            color: #000;
+            font-weight: 600;
+            border-left-color: #000;
+        }
+
+        .sidebar-menu a.sub-item {
+            padding-left: 35px;
+            font-size: 0.8125rem;
+        }
+
+        .sidebar-menu a.text-red-500 {
+            color: #dc2626;
+        }
+
+            .sidebar-menu a.text-red-500:hover {
+                background-color: #fef2f2;
+                color: #991b1b;
+            }
+
+    /* Content Area */
+    .member-content {
+        background: white;
+        border-radius: 8px;
+        padding: 40px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        min-height: 600px;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 1024px) {
+        .member-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sidebar-menu {
+            position: relative;
+            top: 0;
+        }
+
+        .member-layout-wrapper {
+            padding: 80px 15px 30px;
+        }
+    }
+
+    @@media (max-width: 640px) {
+        .member-content {
+            padding: 25px 20px;
+        }
+
+        .member-header h1 {
+            font-size: 1.25rem;
+        }
+        /* Ẩn Header tùy chỉnh trên mobile để tiết kiệm không gian */
+        .custom-member-navbar {
+            padding: 10px 15px;
+        }
+    }
+
+    /* ⭐ CSS CHO NỘI DUNG CHỈNH SỬA HỒ SƠ ⭐ */
+    .edit-profile-container {
+        width: 100%;
+        position: relative;
+    }
+
+    .edit-profile-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #111827;
+        text-transform: uppercase;
+    }
+
+    .form-group-custom {
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .form-group-email {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .email-display {
+        font-weight: 600;
+        font-size: 1rem;
+        color: #111827;
+    }
+
+    .email-change-link {
+        color: #000;
+        text-decoration: underline;
+        font-size: 0.9rem;
+    }
+
+    .form-label-custom {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #111827;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .form-control-custom, .form-select-custom {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #ccc;
+        border-radius: 0; /* Vuông */
+        font-size: 0.95rem;
+    }
+
+        .form-control-custom:focus, .form-select-custom:focus {
+            border-color: #000;
+            outline: none;
+            box-shadow: none;
+        }
+
+    .radio-group label {
+        margin-right: 20px;
+        font-size: 0.95rem;
+        font-weight: normal;
+        color: #4b5563;
+    }
+
+    .radio-group input[type="radio"] {
+        margin-right: 5px;
+    }
+
+    .address-note {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-top: 5px;
+    }
+
+    .checkbox-group {
+        margin-top: 20px;
+        margin-bottom: 30px;
+    }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+    .save-button {
+        background-color: #111827;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        text-transform: uppercase;
+    }
+
+        .save-button:hover {
+            background-color: #000;
+        }
+
+    .btn-top-link {
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: #000;
+        text-decoration: underline;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+</style>
+
+@* ⭐ HEADER CUSTOM CHỈ DÙNG CHO KHU VỰC THÀNH VIÊN ⭐ *@
+<nav class="custom-member-navbar">
+    <div class="member-logo-container">
+        <a asp-area="" asp-controller="Home" asp-action="Index">
+            <img src="~/images/logo/livestyle_logo.png" alt="livestyle Logo 1" />
+            <img src="~/images/logo/livestyle_logo1.png" alt="livestyle Logo 2" />
+        </a>
+    </div>
+
+    <div class="dropdown">
+        <button class="member-dropdown-btn dropdown-toggle" type="button" id="memberDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-user-circle"></i> @(Model?.FullName ?? "Tư cách thành viên")
+        </button>
+        <ul class="dropdown-menu custom-member-dropdown-menu" aria-labelledby="memberDropdown">
+            <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Hồ sơ</a></li>
+            <li><a class="dropdown-item" asp-controller="Member" asp-action="Coupons">Phiếu giảm giá</a></li>
+            <li><a class="dropdown-item" asp-controller="Member" asp-action="PurchaseHistory">Lịch sử mua hàng</a></li>
+            <li><a class="dropdown-item" asp-controller="Member" asp-action="OrderHistory">Lịch sử đơn hàng</a></li>
+
+            <li><a class="dropdown-item" asp-controller="Wishlist" asp-action="Index">Yêu thích</a></li>
+
+            <li><a class="dropdown-item logout" asp-controller="Account" asp-action="Logout">Đăng xuất</a></li>
+        </ul>
+    </div>
+</nav>
+
+@* ⭐ KHỐI NỘI DUNG CHÍNH (SIDEBAR + MAIN CONTENT) ⭐ *@
+<div class="member-layout-wrapper">
+    <div class="member-header">
+        <i class="fas fa-user-circle member-header-icon"></i>
+        <h1>TƯ CÁCH THÀNH VIÊN</h1>
+    </div>
+
+    <div class="member-grid">
+        <aside class="sidebar-menu">
+            <div class="menu-section">
+                <div class="menu-section-title">Tư cách</div>
+                <a asp-controller="Account" asp-action="Profile"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Hồ sơ" ? "active" : "")">
+                    Hồ sơ
+                </a>
+                <a asp-controller="Member" asp-action="Coupons"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Phiếu giảm giá" ? "active" : "")">
+                    Phiếu giảm giá
+                </a>
+                <a asp-controller="Member" asp-action="PurchaseHistory"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Lịch sử mua hàng" ? "active" : "")">
+                    Lịch sử mua hàng
+                </a>
+                <a asp-controller="Member" asp-action="OrderHistory"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Lịch sử đơn hàng" ? "active" : "")">
+                    Lịch sử đơn hàng
+                </a>
+                <a asp-controller="Member" asp-action="OnlineSurvey"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Khảo Sát" ? "active" : "")">
+                    Khảo Sát Dịch Vụ Đặt Hàng Online
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">Cài đặt hồ sơ</div>
+                <a asp-controller="Account" asp-action="Profile" 
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Chỉnh sửa hồ sơ" ? "active" : "") sub-item">
+                    Chỉnh sửa hồ sơ
+                </a>
+                <a asp-controller="Member" asp-action="AddressBook"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Sổ địa chỉ" ? "active" : "") sub-item">
+                    Sổ địa chỉ
+                </a>
+                <a asp-controller="Member" asp-action="PrivacySettings"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Tin nhắn" ? "active" : "") sub-item">
+                    Tin nhắn văn bản và cài đặt riêng
+                </a>
+                <a asp-controller="Account" asp-action="ChangePassword" 
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Thay đổi mật khẩu" ? "active" : "") sub-item">
+                    Thay đổi mật khẩu của tôi
+                </a>
+                <a asp-controller="Member" asp-action="MyCard"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Thẻ của tôi" ? "active" : "") sub-item">
+                    Thẻ của tôi
+                </a>
+                <a asp-controller="Member" asp-action="DeleteAccount"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Hủy bỏ" ? "active" : "") sub-item text-red-500">
+                    Hủy bỏ thành viên
+                </a>
+            </div>
+        </aside>
+
+        <main class="member-content">
+            <div class="edit-profile-container">
+                <h2 class="edit-profile-title">CHỈNH SỬA HỒ SƠ</h2>
+                <a href="#" class="btn-top-link">Bắt buộc*</a>
+
+                @* Hiển thị thông báo thành công/lỗi *@
+                @if (ViewBag.ShowSuccessAlert != null && ViewBag.ShowSuccessAlert)
+                {
+                    <div class="alert alert-success" role="alert">
+                        @TempData["UpdateSuccess"]
+                    </div>
+                }
+                @if (ViewBag.ShowErrorAlert != null && ViewBag.ShowErrorAlert)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                @* FORM ĐIỀN DỮ LIỆU *@
+                <form method="post" asp-action="UpdateProfile" asp-controller="Account">
+                    <input type="hidden" asp-for="Id" /> 
+
+                    <div class="form-group-email">
+                        <label class="form-label-custom">ĐỊA CHỈ EMAIL*</label>
+                        <span class="email-display">@Model.Email</span> 
+                        <a href="#" class="email-change-link">Thay đổi địa chỉ email</a>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label class="form-label-custom" for="FullName">TÊN ĐẦY ĐỦ*</label>
+                        @* Sử dụng asp-for và value *@
+                        <input type="text" asp-for="FullName" id="FullName" class="form-control-custom" value="@Model.FullName" required />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    @* Giả định: Sử dụng các thuộc tính cho địa chỉ (City, District, Ward, Address) *@
+                    <div class="form-group-custom">
+                        <label class="form-label-custom" for="City">TỈNH*</label>
+                        <select asp-for="City" id="City" class="form-select-custom" required>
+                            <option value="@Model.City" selected>@(string.IsNullOrEmpty(Model.City) ? "Chọn Tỉnh/Thành phố" : Model.City)</option>
+                            @* Thêm các <option> khác nếu có *@
+                        </select>
+                        <span asp-validation-for="City" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label class="form-label-custom" for="District">QUẬN*</label>
+                        <select asp-for="District" id="District" class="form-select-custom" required>
+                            <option value="@Model.District" selected>@(string.IsNullOrEmpty(Model.District) ? "Chọn Quận/Huyện" : Model.District)</option>
+                            @* Thêm các <option> khác nếu có *@
+                        </select>
+                        <span asp-validation-for="District" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label class="form-label-custom" for="Ward">PHƯỜNG*</label>
+                        <select asp-for="Ward" id="Ward" class="form-select-custom" required>
+                            <option value="@Model.Ward" selected>@(string.IsNullOrEmpty(Model.Ward) ? "Chọn Phường/Xã" : Model.Ward)</option>
+                            @* Thêm các <option> khác nếu có *@
+                        </select>
+                        <span asp-validation-for="Ward" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label class="form-label-custom" for="Address">CHI TIẾT ĐỊA CHỈ*</label>
+                        <input type="text" asp-for="Address" id="Address" class="form-control-custom"
+                               value="@Model.Address" required />
+                        <p class="address-note">Để hóa đơn hợp lệ, yêu cầu điền chính xác thông tin bằng tiếng Việt có dấu.</p>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label class="form-label-custom" for="PhoneNumber">ĐIỆN THOẠI DI ĐỘNG*</label>
+                        <input type="tel" asp-for="PhoneNumber" id="PhoneNumber" class="form-control-custom" value="@Model.PhoneNumber" required />
+                        <p class="address-note">Vui lòng nhập 10 số bắt đầu bằng 0</p>
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label class="form-label-custom" for="DienThoai">ĐIỆN THOẠI (Nếu có)</label>
+                        @* Giả định bạn dùng chung PhoneNumber cho cả di động và cố định nếu không có trường riêng *@
+                        <input type="tel" id="DienThoai" name="DienThoai" class="form-control-custom" value="@Model.PhoneNumber" />
+                        <p class="address-note">Vui lòng nhập 10-11 số bắt đầu bằng 0</p>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label class="form-label-custom" for="BirthDate">SINH NHẬT</label>
+                        @* ⭐ SỬA: Bỏ HasValue vì BirthDate là non-nullable DateTime trong ProfileViewModel ⭐ *@
+                        <input type="text" id="BirthDate" name="BirthDate" class="form-control-custom"
+                                       @(Model.BirthDate.HasValue && Model.BirthDate.Value != DateTime.MinValue ? Model.BirthDate.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")
+                               disabled />
+                        <p class="address-note">Không thể chỉnh sửa ngày sinh sau khi bạn đăng ký tài khoản.</p>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label class="form-label-custom">GIỚI TÍNH</label>
+                        <div class="radio-group">
+                            @* Sử dụng asp-for và thuộc tính checked để tự động chọn giá trị *@
+                            <label>
+                                <input type="radio" asp-for="Gender" value="Nam" checked="@(Model.Gender == "Nam")" /> Nam
+                            </label>
+                            <label>
+                                <input type="radio" asp-for="Gender" value="Nữ" checked="@(Model.Gender == "Nữ")" /> Nữ
+                            </label>
+                            <label>
+                                <input type="radio" asp-for="Gender" value="BoChon" checked="@(Model.Gender != "Nam" && Model.Gender != "Nữ")" /> Bỏ Chọn
+                            </label>
+                        </div>
+                    </div>
+
+                    <p class="address-note" style="margin-top: 20px;">
+                        Chúng tôi có thể liên hệ với bạn qua điện thoại hoặc email nếu chúng tôi có thắc mắc
+                        về đơn đặt hàng và tùy chọn giao hàng của bạn.
+                    </p>
+
+                    <div class="checkbox-group">
+                        <label class="form-label-custom">XÁC NHẬN ĐĂNG KÝ</label>
+                        <div>
+                            @* Giả định thuộc tính ReceiveMarketingEmail là bool *@
+                            <input type="checkbox" asp-for="ReceiveMarketingEmail" id="ReceiveMarketingEmail" checked="@Model.ReceiveMarketingEmail" />
+                            <label for="ReceiveMarketingEmail" style="font-weight: normal; color: #4b5563;">Thư điện tử từ UNIQLO</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="save-button">LƯU THAY ĐỔI</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>

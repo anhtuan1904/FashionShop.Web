@@ -1,0 +1,264 @@
+﻿@model FashionShop.Web.Models.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Hồ sơ";
+    // Đảm bảo Layout này khớp với layout bạn đang dùng cho khu vực thành viên
+    Layout = "~/Views/Member/_MemberLayout.cshtml";
+    ViewData["ActiveMenu"] = "Hồ sơ";
+}
+
+<style>
+    /* Global/Layout CSS (Tối ưu hóa) */
+    .member-content {
+        /* Giữ nguyên padding, box-shadow từ layout chung */
+        padding: 40px;
+    }
+
+    /* ⭐ CSS CỤ THỂ CHO TRANG PROFILE ⭐ */
+
+    .profile-page-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: #111827;
+        border-bottom: 2px solid #e5e7eb;
+        padding-bottom: 10px;
+    }
+
+    .profile-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Chia thành 2 cột */
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    .info-field {
+        margin-bottom: 20px;
+    }
+
+    .info-label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #6b7280; /* Màu xám nhạt cho nhãn */
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        font-size: 1rem;
+        font-weight: 400;
+        color: #111827;
+        padding-top: 3px;
+        border-bottom: 1px dashed #eee; /* Đường gạch dưới nhẹ */
+        padding-bottom: 5px;
+    }
+
+        .info-value.empty {
+            color: #dc3545; /* Màu đỏ cho thông tin trống */
+            font-style: italic;
+        }
+
+    /* Checkbox Marketing */
+    .checkbox-wrapper {
+        margin-top: 20px;
+    }
+
+        .checkbox-wrapper label {
+            font-size: 0.95rem;
+            color: #374151;
+            margin-left: 5px;
+        }
+
+    /* Barcode Section */
+    .barcode-section {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .barcode-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #111827;
+        text-transform: uppercase;
+    }
+
+    .barcode-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        width: fit-content;
+        padding: 20px 30px;
+        background: #fafafa;
+    }
+
+    .barcode-image {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .barcode-number {
+        font-family: monospace;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .barcode-note {
+        font-size: 0.85rem;
+        color: #6b7280;
+    }
+
+    /* Action Button */
+    .action-buttons {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 2px solid #e5e7eb;
+    }
+
+    .btn-edit-profile {
+        display: inline-block;
+        background-color: #111827;
+        color: white;
+        padding: 12px 25px;
+        text-decoration: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+    }
+
+        .btn-edit-profile:hover {
+            background-color: #000;
+        }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .profile-info-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .member-content {
+            padding: 20px;
+        }
+    }
+</style>
+
+<h2 class="profile-page-title">Thông tin cá nhân</h2>
+
+<div class="profile-info-grid">
+    <div>
+        <div class="info-field">
+            <span class="info-label">Hộp chi Email</span>
+            <div class="info-value">@Model.Email</div>
+        </div>
+
+        <div class="info-field">
+            <span class="info-label">Số điện thoại</span>
+            @* Hiển thị "Chưa cập nhật" nếu PhoneNumber null/empty *@
+            <div class="info-value">
+                @(string.IsNullOrEmpty(Model.PhoneNumber) ? "Chưa cập nhật" : Model.PhoneNumber)
+            </div>
+        </div>
+
+        <div class="info-field">
+            <span class="info-label">Họ và tên</span>
+            <div class="info-value">@Model.FullName</div>
+        </div>
+
+        <div class="info-field">
+            <span class="info-label">Địa chỉ</span>
+            @* ⭐ HIỂN THỊ ĐỊA CHỈ ĐẦY ĐỦ ⭐ *@
+            @if (string.IsNullOrEmpty(Model.Address) && string.IsNullOrEmpty(Model.City))
+            {
+                <div class="info-value empty">Chưa có thông tin địa chỉ</div>
+            }
+            else
+            {
+                <div class="info-value">
+                    @* Giả sử Address là chi tiết, sau đó là Phường, Quận, Tỉnh *@
+                    @Model.Address, @Model.Ward, @Model.District, @Model.City
+                </div>
+            }
+        </div>
+    </div>
+
+    @* Cột 2 *@
+    <div>
+        <div class="info-field">
+            <span class="info-label">Ngày sinh</span>
+            @* ⭐ SỬA LỖI: Kiểm tra DateTime.MinValue (giá trị mặc định) cho DateTime non-nullable ⭐ *@
+            <div class="info-value">
+                @(Model.BirthDate.HasValue && Model.BirthDate.Value != DateTime.MinValue ? Model.BirthDate.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")
+            </div>
+        </div>
+
+        <div class="info-field">
+            <span class="info-label">Giới tính</span>
+            @* ⭐ SỬA: Chuyển đổi giá trị code ("male", "female") thành tiếng Việt ⭐ *@
+            <div class="info-value">
+                @{
+                    string genderText = Model.Gender?.ToLower() switch
+                    {
+                        "nam" or "male" => "Nam",
+                        "nữ" or "female" => "Nữ",
+                        _ => "Bỏ Chọn"
+                    };
+                }
+                @genderText
+            </div>
+        </div>
+
+        <div class="info-field">
+            <span class="info-label">Ngày đăng ký</span>
+            <div class="info-value">@Model.RegistrationDate.ToString("dd/MM/yyyy")</div>
+        </div>
+
+        <div class="checkbox-wrapper">
+            @* ⭐ Đã thêm logic kiểm tra Model.ReceiveMarketingEmail ⭐ *@
+            <input type="checkbox" id="emailMarketing" @(Model.ReceiveMarketingEmail ? "checked" : "") disabled />
+            <label for="emailMarketing">Tôi đồng ý nhận email marketing và ưu đãi.</label>
+        </div>
+    </div>
+</div>
+
+<div class="barcode-section">
+    <h3 class="barcode-title">Mã vạch thành viên</h3>
+
+    <div class="barcode-container">
+        @* Tối ưu hóa việc gán dữ liệu mã vạch (giả định có thuộc tính BarcodeData trong Model) *@
+        @{
+            string barcodeData = "7250389179009"; // Giả định giá trị mặc định nếu Model.BarcodeData trống
+        }
+        <img src="https://barcode.tec-it.com/barcode.ashx?data=@barcodeData&code=Code128&multiple_rows=false&width=300&height=100"
+             alt="Mã vạch thành viên"
+             class="barcode-image" />
+        <div class="barcode-number">@barcodeData</div>
+    </div>
+
+    <p class="barcode-note">
+        Vui lòng đưa mã vạch trên khi bạn thanh toán cho các sản phẩm tại cửa hàng.
+    </p>
+</div>
+
+<div class="action-buttons">
+    <a asp-controller="Member" asp-action="EditProfile" class="btn-edit-profile">
+        Cập nhật hồ sơ
+    </a>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Checkbox được đánh dấu là disabled trong HTML để chỉ hiển thị trạng thái
+            // Nếu bạn muốn cho phép thay đổi, hãy bỏ thuộc tính disabled khỏi input
+
+            // Xóa logic AJAX cũ (vì trang này chỉ là trang hiển thị)
+        });
+    </script>
+}

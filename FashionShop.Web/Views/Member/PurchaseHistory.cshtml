@@ -1,0 +1,573 @@
+﻿@{
+    // Yêu cầu Layout chính của trang web
+    Layout = "_Layout";
+
+    // ⭐ Ẩn Header cũ của _Layout.cshtml ⭐
+    ViewData["HideHeader"] = true;
+
+    // Đánh dấu menu Sidebar đang hoạt động
+    ViewData["ActiveMenu"] = "Lịch sử mua hàng";
+}
+
+<style>
+    /* Member Layout Styles */
+    .member-layout-wrapper {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 100px 20px 40px;
+    }
+
+    /* ⭐ CSS CHO HEADER MỚI ⭐ */
+    .custom-member-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: white; /* Đảm bảo nền trắng */
+        box-shadow: 0 1px 10px rgba(0,0,0,0.1);
+        z-index: 1030; /* Cao hơn nội dung trang */
+        padding: 10px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .member-logo-container img {
+        height: 35px; /* Kích thước logo */
+    }
+
+    .member-dropdown-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 4px;
+        background: none;
+        border: 1px solid #ccc;
+        cursor: pointer;
+        font-size: 0.9rem;
+        color: #333;
+        transition: background-color 0.2s;
+    }
+
+        .member-dropdown-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+    /* Điều chỉnh menu dropdown */
+    .custom-member-dropdown-menu {
+        right: 0;
+        left: auto;
+        min-width: 200px;
+        padding: 10px 0;
+        border-radius: 6px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+        .custom-member-dropdown-menu .dropdown-item {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+            .custom-member-dropdown-menu .dropdown-item:hover {
+                background-color: #f3f4f6;
+            }
+            /* Style cho menu Đăng xuất */
+            .custom-member-dropdown-menu .dropdown-item.logout {
+                color: #dc3545; /* Màu đỏ */
+                border-top: 1px solid #eee;
+                margin-top: 5px;
+                padding-top: 10px;
+            }
+
+    /* CSS cho Layout Nội dung chính */
+    .member-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    .member-header-icon {
+        font-size: 1.5rem;
+        color: #6b7280;
+    }
+
+    .member-header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #111827;
+    }
+
+    .member-grid {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 30px;
+    }
+
+    /* Sidebar Menu Styles */
+    .sidebar-menu {
+        background: white;
+        border-radius: 8px;
+        padding: 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 100px;
+        align-self: start;
+    }
+
+    .menu-section {
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+        .menu-section:last-child {
+            border-bottom: none;
+        }
+
+    .menu-section-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6b7280;
+        padding: 15px 20px 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar-menu a {
+        display: block;
+        padding: 12px 20px;
+        color: #374151;
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: all 0.2s;
+        border-left: 3px solid transparent;
+    }
+
+        .sidebar-menu a:hover {
+            background-color: #f9fafb;
+            color: #000;
+        }
+
+        .sidebar-menu a.active {
+            background-color: #f3f4f6;
+            color: #000;
+            font-weight: 600;
+            border-left-color: #000;
+        }
+
+        .sidebar-menu a.sub-item {
+            padding-left: 35px;
+            font-size: 0.8125rem;
+        }
+
+        .sidebar-menu a.text-red-500 {
+            color: #dc2626;
+        }
+
+            .sidebar-menu a.text-red-500:hover {
+                background-color: #fef2f2;
+                color: #991b1b;
+            }
+
+    /* Content Area */
+    .member-content {
+        background: white;
+        border-radius: 8px;
+        padding: 40px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        min-height: 600px;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 1024px) {
+        .member-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sidebar-menu {
+            position: relative;
+            top: 0;
+        }
+
+        .member-layout-wrapper {
+            padding: 80px 15px 30px;
+        }
+    }
+
+    @@media (max-width: 640px) {
+        .member-content {
+            padding: 25px 20px;
+        }
+
+        .member-header h1 {
+            font-size: 1.25rem;
+        }
+        /* Ẩn Header tùy chỉnh trên mobile để tiết kiệm không gian */
+        .custom-member-navbar {
+            padding: 10px 15px;
+        }
+    }
+
+    /* ⭐ CSS CHO NỘI DUNG LỊCH SỬ MUA HÀNG ⭐ */
+    .purchase-history-container {
+        width: 100%;
+    }
+
+    .purchase-history-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #111827;
+        text-transform: uppercase;
+    }
+
+    .search-filter-box {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+        .search-filter-box h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+    .search-form-row {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .search-form-row label {
+            flex-shrink: 0;
+            font-weight: 600;
+            width: 100px; /* Độ rộng cố định cho label */
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+    .search-input-group {
+        display: flex;
+        flex-grow: 1;
+        gap: 5px;
+    }
+
+        .search-input-group input, .search-input-group select {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 0;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+
+        .search-input-group select {
+            flex-basis: 33%; /* Chia 3 cột cho ngày */
+        }
+
+    .date-range-divider {
+        align-self: center;
+        margin: 0 5px;
+    }
+
+    .search-buttons {
+        text-align: center;
+        padding-top: 15px;
+    }
+
+    .search-button, .reset-button {
+        padding: 10px 30px;
+        border: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        text-transform: uppercase;
+    }
+
+    .search-button {
+        background-color: #111827;
+        color: white;
+    }
+
+        .search-button:hover {
+            background-color: #000;
+        }
+
+    .reset-button {
+        background-color: #fff;
+        color: #111827;
+        border: 1px solid #ccc;
+        margin-left: 10px;
+    }
+
+        .reset-button:hover {
+            background-color: #f3f4f6;
+        }
+
+    /* Bảng Lịch sử */
+    .purchase-table-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+    }
+
+        .purchase-table-info strong {
+            font-weight: 700;
+        }
+
+    .purchase-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+        .purchase-table th, .purchase-table td {
+            border: 1px solid #e5e7eb;
+            padding: 12px 10px;
+            text-align: center;
+        }
+
+        .purchase-table th {
+            background-color: #f9fafb;
+            font-weight: 700;
+            color: #111827;
+            white-space: nowrap;
+        }
+
+        .purchase-table td {
+            color: #4b5563;
+        }
+
+    .no-results {
+        text-align: center;
+        padding: 50px 0;
+        font-size: 1.1rem;
+        color: #6b7280;
+        border: 1px solid #e5e7eb;
+        border-top: none;
+    }
+</style>
+
+@* ⭐ HEADER CUSTOM CHỈ DÙNG CHO KHU VỰC THÀNH VIÊN ⭐ *@
+<nav class="custom-member-navbar">
+    <div class="member-logo-container">
+        <a asp-area="" asp-controller="Home" asp-action="Index">
+            <img src="~/images/logo/livestyle_logo.png" alt="livestyle Logo 1" />
+            <img src="~/images/logo/livestyle_logo1.png" alt="livestyle Logo 2" />
+        </a>
+    </div>
+
+    <div class="dropdown">
+        <button class="member-dropdown-btn dropdown-toggle" type="button" id="memberDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-user-circle"></i> Tư cách thành viên
+        </button>
+        <ul class="dropdown-menu custom-member-dropdown-menu" aria-labelledby="memberDropdown">
+            <li><a class="dropdown-item" asp-controller="Member" asp-action="Profile">Hồ sơ</a></li>
+            <li><a class="dropdown-item" asp-controller="Member" asp-action="Coupons">Phiếu giảm giá</a></li>
+            <li><a class="dropdown-item" asp-controller="Member" asp-action="PurchaseHistory">Lịch sử mua hàng</a></li>
+            <li><a class="dropdown-item" asp-controller="Member" asp-action="OrderHistory">Lịch sử đơn hàng</a></li>
+
+            <li><a class="dropdown-item" asp-controller="Wishlist" asp-action="Index">Yêu thích</a></li>
+
+            <li><a class="dropdown-item logout" asp-controller="Account" asp-action="Logout">Đăng xuất</a></li>
+        </ul>
+    </div>
+</nav>
+
+@* ⭐ KHỐI NỘI DUNG CHÍNH (SIDEBAR + MAIN CONTENT) ⭐ *@
+<div class="member-layout-wrapper">
+    <div class="member-header">
+        <i class="fas fa-user-circle member-header-icon"></i>
+        <h1>TƯ CÁCH THÀNH VIÊN</h1>
+    </div>
+
+    <div class="member-grid">
+        <aside class="sidebar-menu">
+            <div class="menu-section">
+                <div class="menu-section-title">Tư cách</div>
+                <a asp-controller="Member" asp-action="Profile"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Hồ sơ" ? "active" : "")">
+                    Hồ sơ
+                </a>
+                <a asp-controller="Member" asp-action="Coupons"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Phiếu giảm giá" ? "active" : "")">
+                    Phiếu giảm giá
+                </a>
+                <a asp-controller="Member" asp-action="PurchaseHistory"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Lịch sử mua hàng" ? "active" : "")">
+                    Lịch sử mua hàng
+                </a>
+                <a asp-controller="Member" asp-action="OrderHistory"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Lịch sử đơn hàng" ? "active" : "")">
+                    Lịch sử đơn hàng
+                </a>
+                <a asp-controller="Member" asp-action="OnlineSurvey"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Khảo Sát" ? "active" : "")">
+                    Khảo Sát Dịch Vụ Đặt Hàng Online
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">Cài đặt hồ sơ</div>
+                <a asp-controller="Member" asp-action="EditProfile"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Chỉnh sửa hồ sơ" ? "active" : "") sub-item">
+                    Chỉnh sửa hồ sơ
+                </a>
+                <a asp-controller="Member" asp-action="AddressBook"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Sổ địa chỉ" ? "active" : "") sub-item">
+                    Sổ địa chỉ
+                </a>
+                <a asp-controller="Member" asp-action="PrivacySettings"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Tin nhắn" ? "active" : "") sub-item">
+                    Tin nhắn văn bản và cài đặt riêng
+                </a>
+                <a asp-controller="Member" asp-action="ChangePassword"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Thay đổi mật khẩu của tôi" ? "active" : "") sub-item">
+                    Thay đổi mật khẩu của tôi
+                </a>
+                <a asp-controller="Member" asp-action="MyCard"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Thẻ của tôi" ? "active" : "") sub-item">
+                    Thẻ của tôi
+                </a>
+                <a asp-controller="Member" asp-action="DeleteAccount"
+                   class="@(ViewData["ActiveMenu"]?.ToString() == "Hủy bỏ" ? "active" : "") sub-item text-red-500">
+                    Hủy bỏ thành viên
+                </a>
+            </div>
+        </aside>
+
+        <main class="member-content">
+            <div class="purchase-history-container">
+                <h2 class="purchase-history-title">LỊCH SỬ MUA HÀNG</h2>
+
+                <div class="search-filter-box">
+                    <h3>THỜI GIAN ĐẶT HÀNG</h3>
+                    <form method="get" asp-action="PurchaseHistory">
+                        <div class="search-form-row">
+                            <label for="startDateYear">Thời gian mua hàng</label>
+                            <div class="search-input-group">
+                                <select id="startDateYear" name="startDateYear" class="form-control-sm">
+                                    <option value="">Năm</option>
+                                    @for (int i = DateTime.Now.Year; i >= 2020; i--)
+                                    {
+                                        <option value="@i">@i</option>
+                                    }
+                                </select>
+                                <select id="startDateMonth" name="startDateMonth" class="form-control-sm">
+                                    <option value="">Tháng</option>
+                                    @for (int i = 1; i <= 12; i++)
+                                    {
+                                        <option value="@i">@i</option>
+                                    }
+                                </select>
+                                <select id="startDateDay" name="startDateDay" class="form-control-sm">
+                                    <option value="">Ngày</option>
+                                    @for (int i = 1; i <= 31; i++)
+                                    {
+                                        <option value="@i">@i</option>
+                                    }
+                                </select>
+                                <span class="date-range-divider">~</span>
+                                <select id="endDateYear" name="endDateYear" class="form-control-sm">
+                                    <option value="">Năm</option>
+                                    @for (int i = DateTime.Now.Year; i >= 2020; i--)
+                                    {
+                                        <option value="@i">@i</option>
+                                    }
+                                </select>
+                                <select id="endDateMonth" name="endDateMonth" class="form-control-sm">
+                                    <option value="">Tháng</option>
+                                    @for (int i = 1; i <= 12; i++)
+                                    {
+                                        <option value="@i">@i</option>
+                                    }
+                                </select>
+                                <select id="endDateDay" name="endDateDay" class="form-control-sm">
+                                    <option value="">Ngày</option>
+                                    @for (int i = 1; i <= 31; i++)
+                                    {
+                                        <option value="@i">@i</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="search-form-row">
+                            <label for="orderStatus">Tình trạng đặt hàng</label>
+                            <div class="search-input-group">
+                                <select id="orderStatus" name="orderStatus" class="form-control-sm">
+                                    <option value="">Toàn bộ</option>
+                                    <option value="1">Đang chờ xử lý</option>
+                                    <option value="2">Đã giao hàng</option>
+                                    <option value="3">Đã hủy</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="search-buttons">
+                            <button type="submit" class="search-button">TÌM KIẾM</button>
+                            <button type="reset" class="reset-button">CÀI ĐẶT LẠI</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="purchase-table-info">
+                    <span>Tổng cộng: **0**</span>
+                    <p>Đơn vị: **1,000 đồng**</p>
+                </div>
+
+                <table class="purchase-table">
+                    <thead>
+                        <tr>
+                            <th>Số thứ tự</th>
+                            <th>Thời gian đặt hàng</th>
+                            <th>Số đơn hàng</th>
+                            <th>Số tiền mua (VNĐ)</th>
+                            <th>Tình trạng đặt hàng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" class="no-results">Không có lịch sử mua hàng trong thời gian tìm kiếm.</td>
+                        </tr>
+                        @* @foreach (var item in Model.PurchaseHistory)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.OrderDate.ToString("yyyy-MM-dd")</td>
+                                <td><a href="@Url.Action("OrderDetail", new { id = item.OrderId })">@item.OrderId</a></td>
+                                <td>@(item.Amount.ToString("N0"))</td>
+                                <td>@item.Status</td>
+                            </tr>
+                        } *@
+                    </tbody>
+                </table>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+@* Không gọi @RenderSection("Scripts", required: false) ở đây nữa. Nó đã được gọi trong _Layout.cshtml *@
+
+@section Scripts {
+    <script>
+        // Script tùy chỉnh cho trang Lịch sử mua hàng (nếu có)
+        console.log("Purchase History Scripts Loaded.");
+
+        // Ví dụ: Thiết lập ngày mặc định (6 tháng trước đến hiện tại)
+        $(document).ready(function() {
+            // Logic đặt ngày mặc định nếu cần
+        });
+    </script>
+}

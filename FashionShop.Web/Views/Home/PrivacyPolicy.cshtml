@@ -1,0 +1,181 @@
+﻿@{
+    ViewData["Title"] = "Chính Sách Bảo Mật";
+}
+
+<style>
+    /* CSS Tùy chỉnh (dùng cho Bootstrap) */
+    .sidebar-menu a {
+        padding: 10px 15px;
+        display: block;
+        color: #333;
+        border-radius: 4px;
+        transition: background-color 0.2s, color 0.2s;
+    }
+    .sidebar-menu a:hover {
+        background-color: #f8f9fa;
+        color: #007bff;
+        text-decoration: none;
+    }
+    .sidebar-menu a.active {
+        background-color: #007bff; /* Màu chủ đạo */
+        color: white;
+        font-weight: bold;
+    }
+    /* Ẩn tất cả các nội dung chi tiết ban đầu */
+    .policy-content-section {
+        display: none;
+    }
+    /* Cột bên trái nên cố định trên màn hình lớn */
+    @@media (min-width: 992px) {
+        .sidebar-fixed {
+            position: sticky;
+            top: 100px; /* Điều chỉnh tùy theo header của bạn */
+            height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+    }
+</style>
+
+<div class="container py-5">
+    <header class="text-center mb-5">
+        <h1 class="display-4 font-weight-bold">CHÍNH SÁCH BẢO MẬT</h1>
+        <p class="lead text-muted">Cập nhật: 26/11/2025</p>
+    </header>
+
+    <div class="row">
+
+        <div class="col-lg-3">
+            <div class="sidebar-fixed p-3 bg-light rounded shadow-sm">
+                <nav id="policy-sidebar" class="sidebar-menu">
+                    <a href="#section-intro" data-target="#section-intro" class="active">1. Giới Thiệu Chung</a>
+                    <a href="#section-data" data-target="#section-data">2. Thông Tin Thu Thập</a>
+                    <a href="#section-purpose" data-target="#section-purpose">3. Mục Đích Sử Dụng</a>
+                    <a href="#section-security" data-target="#section-security">4. Bảo Mật Dữ Liệu</a>
+                    <a href="#section-sharing" data-target="#section-sharing">5. Chia Sẻ Dữ Liệu</a>
+                    <a href="#section-cookie" data-target="#section-cookie">6. Chính Sách Cookie</a>
+                    <a href="#section-rights" data-target="#section-rights">7. Quyền Lợi Của Bạn</a>
+                    <a href="#section-contact" data-target="#section-contact">8. Thông Tin Liên Hệ</a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div id="policy-details" class="card shadow-sm p-4">
+
+                <section id="section-intro" class="policy-content-section">
+                    <h2 class="h3 mb-4 text-primary">1. Giới Thiệu và Phạm Vi Áp Dụng</h2>
+                    <p>Chính sách Bảo mật này mô tả cách thức **FashionShop.Web** (gọi tắt là "Chúng tôi") thu thập, sử dụng, lưu trữ, xử lý và bảo vệ Thông tin Cá nhân của Khách hàng/Người dùng ("Bạn") khi truy cập hoặc sử dụng trang web, ứng dụng di động và các dịch vụ liên quan của Chúng tôi.</p>
+                    <p>Bằng việc đăng ký tài khoản và sử dụng dịch vụ của FashionShop.Web, Bạn xác nhận đã đọc, hiểu và đồng ý với các điều khoản trong Chính sách này.</p>
+                </section>
+
+                <section id="section-data" class="policy-content-section">
+                    <h2 class="h3 mb-4 text-primary">2. Các Loại Thông Tin Chúng Tôi Thu Thập</h2>
+                    <h4 class="h5 mt-4">2.1. Thông tin Bạn Cung cấp Trực tiếp</h4>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Thông tin Đăng ký/Hồ sơ: Họ và tên, Email, Số điện thoại, Ngày sinh, Giới tính, Mật khẩu.</li>
+                        <li class="list-group-item">Thông tin Giao hàng: Địa chỉ nhận hàng chi tiết.</li>
+                        <li class="list-group-item">Thông tin Đăng ký: Ngày tạo tài khoản (**`RegistrationDate`**).</li>
+                    </ul>
+
+                    <h4 class="h5 mt-4">2.2. Thông tin Giao dịch và Kỹ thuật</h4>
+                    <p>Chi tiết Đơn hàng, giá trị đơn hàng, thời gian. Địa chỉ IP, loại thiết bị, lịch sử tìm kiếm, và dữ liệu cookie.</p>
+                </section>
+
+                <section id="section-purpose" class="policy-content-section">
+                    <h2 class="h3 mb-4 text-primary">3. Mục Đích Sử Dụng Thông Tin Cá Nhân</h2>
+                    <ul class="list-unstyled">
+                        <li>✅ **Xử lý và Hoàn tất Đơn hàng:** Xác nhận, xử lý, và giao đơn hàng.</li>
+                        <li>✅ **Quản lý Tài khoản:** Xác thực, duy trì trạng thái đăng nhập.</li>
+                        <li>✅ **Marketing và Khuyến mãi:** Gửi thông báo sản phẩm mới và ưu đãi đặc biệt.</li>
+                        <li>✅ **An toàn và Pháp lý:** Ngăn chặn gian lận và tuân thủ pháp luật.</li>
+                    </ul>
+                </section>
+
+                <section id="section-security" class="policy-content-section">
+                    <h2 class="h3 mb-4 text-primary">4. Biện Pháp Bảo Mật Dữ Liệu</h2>
+                    <p>Chúng tôi áp dụng các biện pháp bảo mật tiêu chuẩn ngành:</p>
+                    <ul class="list-unstyled">
+                        <li>🔒 **Mã hóa (Encryption):** Sử dụng HTTPS/SSL/TLS cho truyền tải.</li>
+                        <li>🔑 **Lưu trữ Mật khẩu An toàn:** Mật khẩu được lưu trữ dưới dạng băm (hashing).</li>
+                        <li>🛡️ **Kiểm soát Truy cập:** Giới hạn quyền truy cập nội bộ.</li>
+                    </ul>
+                </section>
+
+                <section id="section-sharing" class="policy-content-section">
+                    <h2 class="h3 mb-4 text-primary">5. Chia Sẻ và Tiết Lộ Dữ Liệu</h2>
+                    <p>Chúng tôi chỉ chia sẻ dữ liệu cho các bên thứ ba cần thiết và hợp pháp:</p>
+                    <ul class="list-unstyled">
+                        <li>- Đối tác Vận chuyển và Giao hàng (địa chỉ, số điện thoại).</li>
+                        <li>- Cổng Thanh toán an toàn (dữ liệu giao dịch).</li>
+                        <li>- Cơ quan Pháp luật (khi có yêu cầu hợp pháp).</li>
+                        <li>- **Cam kết:** Chúng tôi cam kết không bán hoặc cho thuê dữ liệu cá nhân của Bạn.</li>
+                    </ul>
+                </section>
+
+                <section id="section-cookie" class="policy-content-section">
+                    <h2 class="h3 mb-4 text-primary">6. Chính Sách Cookie và Công nghệ Theo dõi</h2>
+                    <p>Chúng tôi sử dụng cookie để duy trì phiên đăng nhập, giỏ hàng, và phân tích hành vi người dùng. Bạn có thể quản lý hoặc từ chối cookie qua cài đặt trình duyệt.</p>
+                </section>
+
+                <section id="section-rights" class="policy-content-section">
+                    <h2 class="h3 mb-4 text-primary">7. Quyền Lợi Của Người Dùng</h2>
+                    <ul class="list-unstyled">
+                        <li>✍️ **Quyền Truy cập và Chỉnh sửa:** Xem và cập nhật thông tin qua trang Hồ sơ Cá nhân.</li>
+                        <li>🚫 **Quyền Từ chối:** Hủy đăng ký nhận email marketing.</li>
+                        <li>🗑️ **Quyền Xóa:** Yêu cầu xóa dữ liệu cá nhân.</li>
+                    </ul>
+                </section>
+
+                <section id="section-contact" class="policy-content-section">
+                    <h2 class="h3 mb-4 text-primary">8. Thông Tin Liên Hệ</h2>
+                    <p>Nếu có bất kỳ câu hỏi nào về Chính sách này, vui lòng liên hệ:</p>
+                    <p><strong>Email:</strong> [privacy@@fashionshop.web]</p>
+                    <p><strong>Điện thoại:</strong> [Số điện thoại liên hệ]</p>
+                </section>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // 1. Hiển thị Section đầu tiên khi tải trang
+            // Sử dụng lớp 'active' ban đầu trên liên kết 'Giới Thiệu Chung'
+            $('#section-intro').show();
+
+            // 2. Xử lý sự kiện nhấp chuột vào liên kết sidebar
+            $('#policy-sidebar a').on('click', function (e) {
+                e.preventDefault();
+
+                var targetId = $(this).data('target');
+
+                // Ẩn tất cả các Section nội dung
+                $('.policy-content-section').hide();
+
+                // Hiển thị Section mục tiêu
+                $(targetId).show();
+
+                // Cập nhật trạng thái 'active' cho menu
+                $('#policy-sidebar a').removeClass('active');
+                $(this).addClass('active');
+
+                // Cập nhật URL (tùy chọn, để duy trì trạng thái khi refresh)
+                if (history.pushState) {
+                    history.pushState(null, null, targetId);
+                }
+            });
+
+            // 3. Xử lý trạng thái khi người dùng truy cập bằng link #hash
+            if (window.location.hash) {
+                var hashTarget = window.location.hash;
+                if ($(hashTarget).hasClass('policy-content-section')) {
+                    // Kích hoạt link menu và hiển thị nội dung
+                    $('#policy-sidebar a[data-target="' + hashTarget + '"]').trigger('click');
+                }
+            }
+        });
+    </script>
+}

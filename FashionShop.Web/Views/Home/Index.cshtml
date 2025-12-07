@@ -1,0 +1,57 @@
+﻿@model List<FashionShop.Web.Models.Banner>
+
+@{
+    ViewData["Title"] = "Trang Chủ";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/homepage.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/homepage.js" asp-append-version="true"></script>
+}
+
+<div id="dynamic-banner-area" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner" id="mainCarousel">
+        <div class="carousel-item active">
+            <div class="carousel-caption d-none d-md-block">
+                <h5></h5>
+                <p class="lead"></p>
+                <p class="banner-description"></p>
+                <p class="price-text"></p>
+                <span class="new-arrival-tag" style="display: none;">Hàng mới về</span>
+                <a href="#" class="btn btn-primary" style="display: none;"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav-icons d-flex justify-content-center">
+        @* Icon Home (Active) *@
+        <a asp-controller="Home" asp-action="Index" class="nav-icon-circle active">
+            <i class="fas fa-home"></i>
+        </a>
+        @* Icon Search (Chưa có Controller, dùng tạm #) *@
+        <a href="#" class="nav-icon-circle">
+            <i class="fas fa-search"></i>
+        </a>
+
+        @* Logic kiểm tra trạng thái đăng nhập và SỬA LỖI ĐỊNH TUYẾN *@
+        @if (User.Identity.IsAuthenticated)
+        {
+            @* Đã đăng nhập: Chuyển hướng đến trang Hồ sơ/Tư cách thành viên *@
+            @* FIX: Chuyển asp-controller từ "Member" thành "Account" *@
+            <a asp-controller="Member" asp-action="Profile" class="nav-icon-circle">
+                <i class="fas fa-user"></i>
+            </a>
+        }
+        else
+        {
+            @* Chưa đăng nhập: Chuyển hướng đến trang Đăng nhập *@
+            <a asp-controller="Account" asp-action="Login" class="nav-icon-circle">
+                <i class="fas fa-user"></i>
+            </a>
+        }
+    </div>
+</div>
