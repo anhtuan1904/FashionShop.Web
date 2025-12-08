@@ -1,16 +1,29 @@
 ﻿@model List<FashionShop.Web.Models.Banner>
-
 @{
     ViewData["Title"] = "Trang Chủ";
     Layout = "_Layout";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/homepage.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/carousel.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bottom-nav.css" asp-append-version="true" />
 }
 
 @section Scripts {
-    <script src="~/js/homepage.js" asp-append-version="true"></script>
+    @* ======================================================= *@
+    @* 🔥 CẤU TRÚC MODULE MỚI - SỬ DỤNG ES6 MODULES *@
+    @* ======================================================= *@
+
+    @* Chỉ cần load file main.js với type="module" *@
+    <script type="module" src="~/js/homepage/main.js" asp-append-version="true"></script>
+
+    @* ======================================================= *@
+    @* LƯU Ý QUAN TRỌNG: *@
+    @* - Các file module khác (config.js, state.js, v.v.) sẽ được *@
+    @*   tự động import bởi main.js *@
+    @* - Không cần load jQuery ở đây vì đã có trong _Layout.cshtml *@
+    @* - type="module" cho phép sử dụng import/export ES6 *@
+    @* ======================================================= *@
 }
 
 <div id="dynamic-banner-area" class="carousel slide" data-bs-ride="carousel">
@@ -27,22 +40,23 @@
         </div>
     </div>
 
+    @* Bottom Navigation *@
     <div class="bottom-nav-icons d-flex justify-content-center">
         @* Icon Home (Active) *@
         <a asp-controller="Home" asp-action="Index" class="nav-icon-circle active">
             <i class="fas fa-home"></i>
         </a>
-        @* Icon Search (Chưa có Controller, dùng tạm #) *@
-        <a href="#" class="nav-icon-circle">
+
+        @* Icon Search *@
+        <a href="/Search" class="nav-icon-circle">
             <i class="fas fa-search"></i>
         </a>
 
-        @* Logic kiểm tra trạng thái đăng nhập và SỬA LỖI ĐỊNH TUYẾN *@
+        @* Logic kiểm tra trạng thái đăng nhập *@
         @if (User.Identity.IsAuthenticated)
         {
-            @* Đã đăng nhập: Chuyển hướng đến trang Hồ sơ/Tư cách thành viên *@
-            @* FIX: Chuyển asp-controller từ "Member" thành "Account" *@
-            <a asp-controller="Member" asp-action="Profile" class="nav-icon-circle">
+            @* Đã đăng nhập: Chuyển hướng đến trang Hồ sơ *@
+            <a asp-controller="Account" asp-action="Profile" class="nav-icon-circle">
                 <i class="fas fa-user"></i>
             </a>
         }

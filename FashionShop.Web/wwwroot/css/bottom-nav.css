@@ -1,0 +1,72 @@
+﻿/* bottom-nav.css */
+
+/* -------------------------------------------------------------------------- */
+/* BOTTOM NAVIGATION ICONS STYLES                      */
+/* -------------------------------------------------------------------------- */
+
+/* Các nút điều hướng dưới cùng (Home, Search, Account) */
+.bottom-nav-icons {
+    background-color: transparent; /* Nền trong suốt */
+    width: 100%;
+    z-index: 100; /* Nằm trên các nội dung khác nhưng dưới navbar (z-index: 1000) */
+    padding: 10px 0; /* Padding trên dưới */
+    box-shadow: none;
+    position: fixed; /* Cố định ở cuối trang */
+    bottom: 20px; /* Cách đáy 20px */
+    left: 0;
+    height: 70px;
+    box-sizing: border-box;
+    /* Chỉ hiển thị trên mobile (hoặc khi cần) */
+    display: flex !important; /* Đảm bảo luôn hiển thị */
+}
+
+    /* Styles for the circular navigation buttons at the bottom */
+    .bottom-nav-icons .nav-icon-circle {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 50px; /* Kích thước icon circle */
+        height: 50px;
+        background-color: rgba(255, 255, 255, 0.9); /* Nền trắng hơi trong suốt */
+        border-radius: 50%;
+        margin: 0 15px; /* Khoảng cách giữa các icon */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); /* Bóng đổ mềm mại */
+        color: #333; /* Màu icon mặc định */
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        text-decoration: none; /* Loại bỏ gạch chân */
+    }
+
+        .bottom-nav-icons .nav-icon-circle.active {
+            background-color: #000; /* Màu đen khi active */
+            color: white; /* Icon trắng khi active */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .bottom-nav-icons .nav-icon-circle:hover {
+            background-color: #f0f0f0; /* Nền xám nhẹ khi hover */
+            color: #000;
+            transform: translateY(-2px); /* Hiệu ứng nổi lên nhẹ */
+        }
+
+        .bottom-nav-icons .nav-icon-circle.active:hover {
+            background-color: #333; /* Đen đậm hơn khi active và hover */
+            color: white;
+        }
+
+        /* NEW: Styles for the middle (search) icon to make it larger */
+        .bottom-nav-icons .nav-icon-circle:nth-child(2) {
+            width: 60px; /* Icon ở giữa lớn hơn */
+            height: 60px;
+            font-size: 1.5rem;
+            background-color: #333; /* Màu đen mặc định cho icon tìm kiếm */
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-10px); /* Đẩy lên cao hơn các icon khác */
+        }
+
+            .bottom-nav-icons .nav-icon-circle:nth-child(2):hover {
+                background-color: #000; /* Đen hoàn toàn khi hover */
+                color: #ffcc00; /* Màu vàng nổi bật khi hover */
+                transform: translateY(-12px) scale(1.05); /* Hiệu ứng nổi và phóng to hơn */
+            }

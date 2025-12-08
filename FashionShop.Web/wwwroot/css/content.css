@@ -1,0 +1,156 @@
+﻿/* content.css */
+
+/* -------------------------------------------------------------------------- */
+/* GENERAL CONTENT SECTION STYLES                      */
+/* -------------------------------------------------------------------------- */
+
+/* Các phần nội dung dưới banner */
+.content-section {
+    padding-top: 50px;
+    padding-bottom: 50px; /* Thêm padding dưới */
+    background-color: #f8f8f8;
+    min-height: 800px;
+}
+
+/* Đảm bảo hình ảnh sản phẩm trong card có kích thước hợp lý */
+.card-img-top {
+    height: 200px;
+    object-fit: cover; /* Đảm bảo hình ảnh đầy đủ khu vực mà không bị méo */
+}
+
+/* -------------------------------------------------------------------------- */
+/* MEGA MENU - CONTENT SECTIONS (Tĩnh)                      */
+/* -------------------------------------------------------------------------- */
+
+/* CSS cho tag "Hàng mới về" */
+.new-arrival-tag {
+    position: absolute;
+    top: 10px;
+    left: 1%;
+    background-color: #007bff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    z-index: 11;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    animation: fadeInScale 0.5s ease-out; /* Dùng lại keyframe đã định nghĩa */
+}
+
+/* Keyframes cho animation (định nghĩa lại ở đây hoặc giữ ở base.css) */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Các lớp CSS cho việc phân tách các phần trong Mega Menu (Các section tĩnh) */
+.dropdown-section-separator {
+    height: 1px;
+    background-color: #eee;
+    margin: 15px 0;
+}
+
+.dropdown-section {
+    padding: 10px 0;
+}
+
+    .dropdown-section .dropdown-header {
+        font-weight: bold;
+        color: #000;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+        padding: 5px 0;
+    }
+
+/* Styling cho các phần cuộn ngang trong dropdown (ví dụ: Trending Products) */
+.horizontal-scroll-container {
+    overflow-x: auto; /* Cho phép cuộn ngang */
+    white-space: nowrap; /* Ngăn các item xuống dòng */
+    padding-bottom: 10px; /* Thêm padding cho thanh cuộn */
+    -webkit-overflow-scrolling: touch; /* Hỗ trợ cuộn mượt trên iOS */
+}
+
+    .horizontal-scroll-container::-webkit-scrollbar {
+        height: 6px; /* Chiều cao của thanh cuộn */
+    }
+
+    .horizontal-scroll-container::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 3px;
+    }
+
+    .horizontal-scroll-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+
+.scroll-content {
+    display: inline-flex; /* Đảm bảo các item nằm trên một dòng */
+    padding-right: 15px; /* Padding ở cuối để nội dung không bị sát lề */
+}
+
+.scroll-item {
+    display: inline-block;
+    width: 150px; /* Chiều rộng cố định cho mỗi item */
+    margin-right: 15px; /* Khoảng cách giữa các item */
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+    .scroll-item:hover {
+        transform: translateY(-3px); /* Hiệu ứng nổi lên nhẹ khi hover */
+        color: #000;
+    }
+
+    .scroll-item img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 8px;
+    }
+
+    .scroll-item .item-name {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 500;
+        white-space: normal; /* Cho phép chữ xuống dòng */
+        overflow: hidden;
+        text-overflow: ellipsis; /* Thêm dấu ba chấm nếu quá dài */
+        max-height: 2.2em; /* Giới hạn 2 dòng */
+        line-height: 1.1em;
+    }
+
+
+/* New style for initially hidden product lists */
+.product-list-hidden {
+    display: none;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Ensure dropdown-header is cursor-pointer to indicate clickability */
+.dropdown-header.clickable-sub-category {
+    cursor: pointer;
+}
+
+    .dropdown-header.clickable-sub-category:hover {
+        color: #007bff; /* Thay đổi màu khi hover */
+    }
+
+/* Adjust spacing for product lists within category columns */
+.category-column ul.list-unstyled {
+    padding-left: 0;
+    list-style: none;
+}

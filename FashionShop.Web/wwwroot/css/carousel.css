@@ -1,0 +1,250 @@
+﻿/* carousel.css */
+
+/* -------------------------------------------------------------------------- */
+/* DYNAMIC BANNER AREA & MAIN CAROUSEL STYLES        */
+/* -------------------------------------------------------------------------- */
+
+/* Styles cho dynamic-banner-area */
+#dynamic-banner-area {
+    position: relative;
+    margin-top: 0; /* Đảm bảo không có khoảng cách với header */
+    height: 100vh; /* Chiếm toàn bộ chiều cao của viewport */
+    overflow: hidden; /* Cắt bỏ bất kỳ nội dung tràn ra ngoài */
+    z-index: 5; /* Đảm bảo nằm dưới navbar (z-index: 1000) */
+}
+
+    /* Lớp phủ màu đen trong suốt trên banner để làm nổi bật chữ trắng */
+    #dynamic-banner-area::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.2); /* Lớp phủ đen 20% */
+        z-index: 6; /* Nằm trên hình ảnh nhưng dưới chữ và navbar */
+        pointer-events: none; /* Cho phép tương tác với các phần tử bên dưới (chữ) */
+    }
+
+#mainCarousel {
+    height: 100%;
+    width: 100%;
+}
+
+.carousel-item {
+    height: 100vh; /* Mỗi item chiếm toàn bộ chiều cao viewport */
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.5s ease-in-out; /* Tăng tốc độ chuyển slide */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: block !important; /* Đảm bảo hiển thị */
+    /* Mặc định cho phép chuyển slide nhanh hơn */
+}
+
+/* Ẩn các nút điều hướng mặc định của Bootstrap */
+.carousel-control-prev,
+.carousel-control-next,
+.carousel-indicators {
+    display: none;
+}
+
+/* Styles cho nội dung văn bản trên banner */
+.carousel-caption {
+    position: absolute; /* Đảm bảo caption nằm trên ảnh */
+    top: 50%; /* Căn giữa theo chiều dọc */
+    left: 20%; /* Đẩy vào 20% từ lề trái */
+    transform: translateY(-50%);
+    text-align: left; /* Căn lề trái */
+    width: 50%; /* Giới hạn chiều rộng của caption */
+    padding: 20px 0; /* Điều chỉnh padding */
+    bottom: unset; /* Loại bỏ thuộc tính bottom mặc định */
+    z-index: 7; /* Đảm bảo caption nằm trên lớp phủ */
+}
+
+    .carousel-caption h5 {
+        font-size: 3.5rem; /* Tiêu đề lớn */
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.5rem;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .carousel-caption .lead {
+        font-size: 1.5rem; /* Dẫn nhập vừa phải */
+        color: #f0f0f0;
+        margin-bottom: 1rem;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .carousel-caption .banner-description {
+        font-size: 1.1rem;
+        color: #ddd;
+        margin-bottom: 1.5rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .carousel-caption .price-text {
+        font-size: 2rem; /* Font lớn cho giá */
+        font-weight: bold;
+        color: #ffcc00; /* Màu vàng nổi bật cho giá */
+        margin-bottom: 1.5rem;
+        display: block;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .carousel-caption .btn-primary {
+        background-color: white; /* Nút màu trắng */
+        color: black; /* Chữ màu đen */
+        border: 2px solid white; /* Viền trắng */
+        padding: 10px 30px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+        .carousel-caption .btn-primary:hover {
+            background-color: transparent; /* Nền trong suốt khi hover */
+            color: white; /* Chữ trắng khi hover */
+        }
+
+/* CSS cho tag "Hàng mới về" */
+.new-arrival-tag {
+    position: absolute;
+    top: 10px;
+    left: 1%;
+    background-color: #007bff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    z-index: 11;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    animation: fadeInScale 0.5s ease-out;
+}
+
+/* Keyframes cho animation */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* CUSTOM INDICATORS & CONTROLS STYLES        */
+/* -------------------------------------------------------------------------- */
+
+/* Tùy chỉnh các chấm tròn điều hướng của Carousel */
+.carousel-indicators-custom {
+    position: absolute;
+    bottom: 25%; /* ĐẨY LÊN CAO HƠN */
+    left: 20%; /* Căn chỉnh với caption */
+    z-index: 15;
+    display: flex;
+    justify-content: flex-start; /* Căn chỉnh các chấm tròn sang trái */
+    padding: 0;
+    margin-right: 15%;
+    margin-left: 0;
+    list-style: none;
+}
+
+    .carousel-indicators-custom button {
+        width: 12px;
+        height: 12px;
+        margin: 0 8px;
+        background-color: rgba(255, 255, 255, 0.5); /* Màu trắng hơi mờ */
+        border: none;
+        border-radius: 50%;
+        opacity: 1;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+        .carousel-indicators-custom button.active {
+            background-color: white; /* Màu trắng hoàn toàn khi active */
+            transform: scale(1.2); /* Phóng to nhẹ khi active */
+        }
+
+/* Styles cho nút điều hướng carousel (mũi tên) */
+.carousel-control-custom {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.3s ease, color 0.3s ease;
+    z-index: 15;
+}
+
+    .carousel-control-custom:hover {
+        opacity: 1;
+        color: #fff;
+    }
+
+.carousel-control-prev-custom {
+    left: 10%; /* Đặt cách lề trái 10% */
+}
+
+.carousel-control-next-custom {
+    right: 10%; /* Đặt cách lề phải 10% */
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* CAROUSEL CAPTION ANIMATION STYLES        */
+/* -------------------------------------------------------------------------- */
+
+/* Initial state for content elements inside carousel-caption */
+.carousel-caption h5,
+.carousel-caption p,
+.carousel-caption .price-text,
+.carousel-caption .btn-primary { /* Target the button specifically */
+    opacity: 0;
+    transform: translateY(20px); /* Start slightly below */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Smooth transition */
+}
+
+/* When the parent carousel-item is active, animate content in */
+.carousel-item.active .carousel-caption h5 {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+
+.carousel-item.active .carousel-caption p {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
+
+.carousel-item.active .carousel-caption .price-text {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+}
+
+.carousel-item.active .carousel-caption .btn-primary {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+/* For elements that might not have content, hide them completely */
+.carousel-caption h5:empty,
+.carousel-caption p:empty,
+.carousel-caption .price-text:empty {
+    display: none;
+}
+/* For the button, if its text or URL is empty, hide it */
+.carousel-caption .btn-primary:empty {
+    display: none;
+}

@@ -1,0 +1,38 @@
+﻿/* base.css */
+
+html {
+    font-size: 14px;
+    /* Đảm bảo html chiếm toàn bộ chiều cao và không có margin/padding mặc định */
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sửa lỗi: Thêm @ để thoát ký tự @ @media của CSS */
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Quy tắc Reset/Tiện ích chung: Loại bỏ box-shadow khi focus cho các phần tử form và nút */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif; /* Đảm bảo font được áp dụng */
+    /* ĐẢM BẢO BODY CHIẾM TOÀN BỘ CHIỀU CAO VÀ KHÔNG CÓ KHOẢẢNG TRẮNG */
+    height: 100%; /* Đảm bảo body kéo dài hết chiều cao của html */
+    min-height: 100vh; /* Đảm bảo body chiếm ít nhất 100% viewport height */
+    margin: 0; /* Loại bỏ margin mặc định */
+    padding: 0; /* Loại bỏ padding mặc định */
+    background-color: #f8f8f8;
+    overflow-x: hidden; /* Ngăn cuộn ngang không mong muốn */
+    /* ĐÃ SỬA: Xóa overflow-y: hidden để cho phép cuộn dọc và hiển thị các icon ở cuối trang */
+}

@@ -1,0 +1,646 @@
+﻿/* -------------------------------------------------------------------------- */
+/* NAVBAR BASE & LINK STYLES                   */
+/* -------------------------------------------------------------------------- */
+
+/* Custom CSS cho Navbar trong suốt */
+.navbar-transparent {
+    background-color: transparent !important; /* Đã loại bỏ hoàn toàn background */
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Thêm transition cho màu chữ và box-shadow */
+    padding-top: 1.5rem; /* Tăng padding trên dưới cho navbar */
+    padding-bottom: 1.5rem;
+    z-index: 1000; /* Đảm bảo navbar nằm trên banner */
+    position: fixed; /* Đảm bảo navbar luôn ở trên cùng */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* Tăng chiều cao cố định cho navbar */
+    box-sizing: border-box; /* ĐẢM BẢO padding được tính vào height */
+    border-bottom: none; /* Đảm bảo không có viền */
+    box-shadow: none; /* Đã loại bỏ box-shadow để không có viền */
+}
+
+/* Điều chỉnh padding cho container bên trong Navbar để thụt vào */
+.custom-navbar-container {
+    padding-left: 200px !important; /* Thụt vào 200px từ trái */
+    padding-right: 200px !important; /* Thụt vào 200px từ phải */
+}
+
+/* Đảm bảo màu chữ và icon của navbar sáng trên nền tối */
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important; /* Màu chữ trắng hơi mờ */
+    font-weight: 600; /* Chữ đậm hơn */
+    text-transform: uppercase; /* Chữ in hoa */
+    margin: 0 15px; /* Khoảng cách giữa các mục menu */
+    position: relative; /* Quan trọng cho hiệu ứng gạch chân */
+    overflow: hidden; /* Ẩn phần gạch chân tràn ra ngoài */
+}
+
+    .navbar-dark .navbar-nav .nav-link:hover,
+    .navbar-dark .navbar-nav .nav-link.active {
+        color: rgba(255, 255, 255, 1) !important; /* Trắng hoàn toàn khi hover/active */
+    }
+
+    /* Hiệu ứng gạch chân cho nav-link */
+    .navbar-dark .navbar-nav .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0; /* Đặt gạch chân ở dưới cùng của nav-link */
+        left: 0;
+        width: 100%;
+        height: 3px; /* Độ dày của gạch chân */
+        background-color: white; /* Màu gạch chân trắng */
+        transform: translateX(-100%); /* Bắt đầu từ ngoài bên trái */
+        transition: transform 0.8s ease-out;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); /* Thêm bóng đổ nhẹ */
+    }
+
+    .navbar-dark .navbar-nav .nav-link:hover::after {
+        transform: translateX(0); /* Di chuyển vào khi hover */
+    }
+
+    /* Loại bỏ ô đen khi focus vào nav-link (dropdown trigger) */
+    .navbar-dark .navbar-nav .nav-link:focus {
+        box-shadow: none !important; /* Loại bỏ box-shadow khi focus */
+        outline: none !important; /* Đảm bảo không có outline mặc định của trình duyệt */
+    }
+
+
+    /* Style cho link menu đang active */
+    .navbar-dark .navbar-nav .nav-link.active-menu-link {
+        color: rgba(255, 255, 255, 1) !important;
+        /* Có thể thêm hiệu ứng khác cho link đang active */
+    }
+
+        .navbar-dark .navbar-nav .nav-link.active-menu-link::after {
+            transform: translateX(0); /* Gạch chân luôn hiện khi active */
+        }
+
+/* Điều chỉnh cho các icon nav-link để gạch chân phù hợp */
+.navbar-dark .navbar-nav .nav-item .nav-link i {
+    /* Đảm bảo icon không bị ảnh hưởng bởi overflow: hidden của parent */
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Điều chỉnh cho dropdown toggle (icon ngôn ngữ) */
+.navbar-dark .navbar-nav .nav-item.dropdown .nav-link.dropdown-toggle::after {
+    display: none; /* Ẩn mũi tên dropdown mặc định nếu không muốn */
+}
+
+/* --- LOGO & TOGGLER --- */
+.navbar-brand img {
+    /* Đảm bảo logo luôn hiển thị màu gốc của nó */
+    filter: none;
+}
+
+/* Navbar Toggler Icon - Mặc định màu trắng */
+.navbar-toggler-icon {
+    filter: invert(1) !important; /* Đảm bảo icon toggler màu trắng mặc định */
+}
+
+/* -------------------------------------------------------------------------- */
+/* SCROLLED & ACTIVE STATES                      */
+/* -------------------------------------------------------------------------- */
+
+/* Hiệu ứng Navbar khi cuộn xuống HOẶC khi dropdown mở */
+/* Khi cuộn xuống, header sẽ chuyển sang màu trắng và chữ đen */
+.navbar-transparent.scrolled {
+    background-color: rgba(255, 255, 255, 0.95) !important; /* Nền trắng hơi trong suốt */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Thêm bóng đổ nhẹ */
+    border-bottom: none; /* Đảm bảo không có viền */
+}
+
+    .navbar-transparent.scrolled .navbar-nav .nav-link {
+        color: #333 !important; /* Chữ màu tối */
+    }
+
+        .navbar-transparent.scrolled .navbar-nav .nav-link:hover,
+        .navbar-transparent.scrolled .navbar-nav .nav-link.active {
+            color: #000 !important; /* Chữ đen hoàn toàn khi hover/active */
+        }
+
+    .navbar-transparent.scrolled .navbar-brand img {
+        /* Đảm bảo logo giữ nguyên màu gốc khi cuộn xuống */
+        filter: none; /* Đổi thành none để giữ màu gốc */
+    }
+
+    .navbar-transparent.scrolled .navbar-toggler-icon {
+        filter: invert(0) !important; /* Đảm bảo icon toggler màu đen khi cuộn */
+    }
+
+/* Khi mega menu mở, navbar sẽ hòa làm một với dropdown menu */
+.navbar-transparent.menu-active {
+    background-color: white !important; /* Nền trắng hoàn toàn */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Thêm bóng đổ nhẹ */
+}
+
+    .navbar-transparent.menu-active .navbar-nav .nav-link {
+        color: #333 !important; /* Chữ màu tối */
+    }
+
+        .navbar-transparent.menu-active .navbar-nav .nav-link:hover,
+        .navbar-transparent.menu-active .navbar-nav .nav-link.active {
+            color: #000 !important; /* Chữ đen hoàn toàn khi hover/active */
+        }
+
+    .navbar-transparent.menu-active .navbar-brand img {
+        filter: none; /* Đổi thành none để giữ màu gốc */
+    }
+
+    .navbar-transparent.menu-active .navbar-toggler-icon {
+        filter: invert(0) !important; /* Đảm bảo icon toggler màu đen khi menu active */
+    }
+
+/* -------------------------------------------------------------------------- */
+/* CATEGORY TABS STYLES                            */
+/* -------------------------------------------------------------------------- */
+
+/* New styles for category tabs directly on the navbar */
+.category-tab-item {
+    /* Đảm bảo các mục này hiển thị inline với các nav-item khác */
+    display: flex;
+    align-items: center;
+}
+
+.category-tab {
+    padding: 8px 15px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.9) !important; /* Màu chữ trắng hơi mờ */
+    font-weight: 600; /* Chữ đậm hơn */
+    text-transform: uppercase; /* Chữ in hoa */
+    text-decoration: none;
+    transition: color 0.5s ease, border-bottom 0.5s ease; /* Đã chỉnh chậm lại */
+    position: relative; /* Quan trọng cho hiệu ứng gạch chân */
+    overflow: hidden; /* Ẩn phần gạch chân tràn ra ngoài */
+    margin: 0 15px; /* Khoảng cách giữa các mục menu */
+}
+
+    .category-tab:hover {
+        color: rgba(255, 255, 255, 1) !important; /* Trắng hoàn toàn khi hover/active */
+    }
+
+    .category-tab.active-tab {
+        color: rgba(255, 255, 255, 1) !important; /* Màu trắng cho tab active */
+    }
+
+    .category-tab::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px; /* Độ dày của gạch chân */
+        background-color: white;
+        transform: translateX(-100%);
+        transition: transform 0.8s ease-out;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .category-tab:hover::after,
+    .category-tab.active-tab::after {
+        transform: translateX(0);
+    }
+
+/* Styles for scrolled state */
+.navbar-transparent.scrolled .category-tab {
+    color: #555 !important; /* Chữ màu tối hơi nhạt khi cuộn */
+}
+
+    .navbar-transparent.scrolled .category-tab:hover,
+    .navbar-transparent.scrolled .category-tab.active-tab {
+        color: #000 !important; /* Chữ đen hoàn toàn khi hover/active và cuộn */
+    }
+
+    .navbar-transparent.scrolled .category-tab::after {
+        background-color: #000; /* Gạch chân đen khi cuộn */
+    }
+
+/* -------------------------------------------------------------------------- */
+/* MEGA MENU STYLES                           */
+/* -------------------------------------------------------------------------- */
+
+/* 1. Disable relative positioning for the dropdown parent (li.nav-item.dropdown) */
+#mainMegaMenuDropdown { /* CHỈ ÁP DỤNG CHO MEGA MENU */
+    position: static; /* Override Bootstrap's default position: relative; */
+}
+
+    /* 2. Position the dropdown menu relative to the viewport/body */
+    #mainMegaMenuDropdown .dropdown-menu { /* CHỈ ÁP DỤNG CHO MEGA MENU */
+        margin-top: 0; /* Loại bỏ khoảng cách mặc định */
+        border-radius: 0; /* Loại bỏ bo góc */
+        border: none; /* Loại bỏ viền */
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Thêm bóng đổ nhẹ */
+        background-color: white; /* Nền trắng để hòa làm một với header */
+        /* Position relative to viewport */
+        position: fixed; /* Use fixed to ensure it's relative to viewport */
+        top: 60px; /* Adjust this based on your header's actual height (e.g., 60px) */
+        left: 0; /* Căn lề trái của viewport */
+        width: 100vw; /* Full chiều rộng viewport */
+        max-height: calc(100vh - 100px); /* Tăng chiều cao tối đa (từ 200px lên 100px) */
+        overflow-y: auto; /* Kích hoạt cuộn dọc khi nội dung vượt quá max-height */
+        overflow-x: hidden; /* Đảm bảo không có thanh cuộn ngang không mong muốn */
+
+
+        transform-origin: top; /* Điểm gốc cho animation */
+        opacity: 0;
+        transform: scaleY(0); /* Ẩn và co lại theo chiều dọc */
+        transition: opacity 0.3s ease-out, transform 0.3s ease-out; /* Animation */
+        display: block; /* Để có thể điều khiển bằng transform */
+        visibility: hidden; /* Ẩn hoàn toàn khi không active */
+        z-index: 1040; /* Đảm bảo dropdown nằm trên navbar */
+    }
+
+        #mainMegaMenuDropdown .dropdown-menu.show { /* CHỈ ÁP DỤNG CHO MEGA MENU */
+            opacity: 1;
+            transform: scaleY(1); /* Hiện và giãn ra */
+            visibility: visible; /* Hiện hoàn toàn */
+        }
+
+/* Đảm bảo các item trong dropdown là màu tối */
+.navbar .dropdown-menu .dropdown-item { /* Vẫn giữ cho tất cả dropdown-item */
+    color: #333 !important;
+    padding: 8px 20px; /* Tăng padding ngang cho item */
+    transition: background-color 0.2s ease, color 0.2s ease;
+    white-space: normal; /* Cho phép chữ xuống dòng */
+    overflow: visible; /* Cho phép nội dung hiển thị đầy đủ */
+    text-overflow: clip; /* Ngăn dấu ba chấm */
+    font-size: 0.8rem; /* Giảm kích thước font chữ */
+    line-height: 1.3;
+}
+
+    .navbar .dropdown-menu .dropdown-item:hover {
+        background-color: #f0f0f0; /* Nền xám nhạt khi hover */
+        color: #000;
+    }
+
+    /* Styling for icons within dropdown items */
+    .navbar .dropdown-menu .dropdown-item img {
+        width: 45px;
+        height: 45px;
+        margin-right: 8px;
+        vertical-align: middle; /* Căn giữa icon với text */
+    }
+
+/* Layout cột cho mega menu (Primary Categories) */
+.mega-menu-category-content {
+    display: grid; /* Mặc định là grid khi cha nó hiển thị */
+    grid-template-columns: repeat(4, 1fr); /* 4 cột bằng nhau */
+    gap: 2px; /* ĐÃ CHỈNH SỬA: Giảm khoảng cách giữa các cột */
+    padding: 20px; /* Padding tổng thể cho nội dung cột (bao gồm cả ngang) */
+    max-width: calc(100% - 400px); /* Giữ nguyên chiều rộng khung chứa các mục */
+    margin: 0 auto; /* Căn giữa nội dung */
+    align-items: flex-start; /* Căn trên cùng */
+}
+
+/* Điều khiển hiển thị cho main-mega-menu-content-wrapper */
+#main-mega-menu-content-wrapper {
+    display: none; /* Mặc định ẩn */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: translateX(-10px); /* Trạng thái ban đầu cho animation */
+}
+
+    #main-mega-menu-content-wrapper.is-active {
+        display: block; /* Hiển thị khi active */
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+
+/* Styles for individual category items generated by JS */
+.mega-menu-category-content .category-item {
+    display: flex;
+    flex-direction: row; /* Icon và text nằm trên cùng một hàng */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    text-align: left; /* Căn lề trái cho văn bản */
+    text-decoration: none;
+    color: #333;
+    padding: 0.4rem; /* Điều chỉnh padding cho phù hợp */
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    width: calc(25% - 1.5px); /* ĐÃ CHỈNH SỬA: Tăng chiều rộng của mục (25% - (gap * 3 / 4)) */
+    min-width: 230px; /* Chiều rộng tối thiểu cho mỗi item */
+    box-sizing: border-box;
+    cursor: pointer; /* Thêm cursor pointer để chỉ ra có thể click */
+}
+
+    .mega-menu-category-content .category-item:hover {
+        background-color: #f0f0f0;
+        color: #000;
+    }
+
+.mega-menu-category-content .category-item-icon {
+    width: 40px; /* ĐÃ CHỈNH SỬA: Tăng kích thước icon lên 45px */
+    height: 40px; /* ĐÃ CHỈNH SỬA: Tăng kích thước icon lên 45px */
+    object-fit: contain;
+    margin-right: 0.8rem; /* ĐÃ CHỈNH SỬA: Tăng khoảng cách giữa icon và text */
+    margin-bottom: 0; /* Loại bỏ margin dưới */
+}
+
+.mega-menu-category-content .category-item-name {
+    font-size: 0.75rem; /* ĐÃ CHỈNH SỬA: Tăng kích thước font chữ một chút */
+    font-weight: 400; /* Giữ nguyên độ đậm của chữ */
+    margin: 0;
+    white-space: normal; /* Đảm bảo văn bản có thể xuống dòng và tận dụng không gian */
+}
+
+
+/* --- CLOSE BUTTON --- */
+.btn-close-mega-menu {
+    background: none;
+    border: none;
+    font-size: 1.5rem; /* Kích thước icon */
+    color: #333 !important; /* Đặt màu mặc định là màu tối */
+    cursor: pointer;
+    z-index: 1050; /* Đảm bảo nút nằm trên các phần tử khác */
+    transition: color 0.2s ease;
+    padding: 0.5rem 0.75rem; /* Match nav-link padding */
+    /* Điều chỉnh vị trí tuyệt đối để căn chỉnh tốt hơn */
+    position: absolute;
+    right: 200px; /* Điều chỉnh vị trí từ phải vào để căn chỉnh với nội dung */
+    top: 20px; /* Điều chỉnh vị trí từ trên xuống */
+    transform: translateY(0); /* Bỏ transform Y vì đã đặt top cố định */
+    display: none; /* Ẩn mặc định, sẽ được JS hiển thị khi cần */
+}
+
+    .btn-close-mega-menu:hover {
+        color: #000 !important; /* Màu đen đậm khi hover */
+    }
+
+/* Ensure it changes color when navbar is scrolled or menu is active */
+.navbar-transparent.scrolled .btn-close-mega-menu,
+.navbar-transparent.menu-active .btn-close-mega-menu {
+    color: #333 !important;
+}
+
+    .navbar-transparent.scrolled .btn-close-mega-menu:hover,
+    .navbar-transparent.menu-active .btn-close-mega-menu:hover {
+        color: #000 !important;
+    }
+
+
+/* --- MEGA MENU ANIMATIONS & TRANSITIONS --- */
+@keyframes fadeInSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px); /* Bắt đầu hơi phía trên */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Kết thúc ở vị trí ban đầu */
+    }
+}
+
+/* Ẩn ban đầu các phần tử nội dung để animation có thể hoạt động */
+/* Đảm bảo #dynamic-category-content luôn bắt đầu từ trạng thái này */
+#dynamic-category-content {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.15s ease-out, transform 0.15s ease-out; /* Thêm transition cho việc ẩn nhanh */
+}
+
+    /* Áp dụng animation cho vùng nội dung động khi có class content-transition-in */
+    #dynamic-category-content.content-transition-in {
+        animation: fadeInSlideDown 0.5s ease-out forwards;
+        animation-delay: 0.1s; /* Trễ một chút sau khi menu mở hoặc nội dung được tải */
+    }
+
+/* Áp dụng animation cho các phần tĩnh (giữ lại ở đây vì liên quan đến animation của menu tổng thể) */
+.navbar .dropdown-menu.show .dropdown-section-separator {
+    animation: fadeInSlideDown 0.5s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+.navbar .dropdown-menu.show .dropdown-section:nth-of-type(1) {
+    animation: fadeInSlideDown 0.5s ease-out forwards;
+    animation-delay: 0.4s;
+}
+
+.navbar .dropdown-menu.show .dropdown-section:nth-of-type(2) {
+    animation: fadeInSlideDown 0.5s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+.navbar .dropdown-menu.show .dropdown-section:nth-of-type(3) {
+    animation: fadeInSlideDown 0.5s ease-out forwards;
+    animation-delay: 0.6s;
+}
+
+.navbar .dropdown-menu.show .dropdown-section:nth-of-type(4) {
+    animation: fadeInSlideDown 0.5s ease-out forwards;
+    animation-delay: 0.7s;
+}
+
+.navbar .dropdown-menu.show .dropdown-section:nth-of-type(5) {
+    animation: fadeInSlideDown 0.5s ease-out forwards;
+    animation-delay: 0.8s;
+}
+
+.navbar .dropdown-menu.show .dropdown-section:nth-of-type(6) {
+    animation: fadeInSlideDown 0.5s ease-out forwards;
+    animation-delay: 0.9s;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* SUB-CATEGORY DETAIL STYLES                      */
+/* -------------------------------------------------------------------------- */
+
+.sub-category-detail-section {
+    display: none; /* Hidden by default, shown by JS */
+    padding: 20px;
+    max-width: calc(100% - 400px); /* Match custom-navbar-container width */
+    margin: 0 auto; /* Center the content */
+}
+
+    /* ĐÃ THÊM: Các thuộc tính để hiển thị khi có class is-active */
+    .sub-category-detail-section.is-active {
+        display: block; /* Hiển thị phần tử khi có class is-active */
+        opacity: 0; /* Bắt đầu ẩn để có hiệu ứng fade-in */
+        transform: translateY(-20px); /* Bắt đầu hơi phía trên để có hiệu ứng slide-down */
+        transition: opacity 0.3s ease-out, transform 0.3s ease-out; /* Chuyển động mượt mà */
+        animation: fadeInSlideDown 0.5s ease-out forwards; /* Áp dụng animation */
+        animation-delay: 0.1s; /* Trễ một chút để đồng bộ với các animation khác */
+    }
+
+    .sub-category-detail-section .dropdown-menu-columns {
+        /* SỬ DỤNG GRID ĐỂ TẠO CÁC CỘT SẢN PHẨM CON THẲNG HÀNG */
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); /* 4 cột bằng nhau */
+        gap: 20px; /* Khoảng cách giữa các cột */
+        padding: 0; /* Loại bỏ padding từ đây, nó nằm trên phần tử cha .dropdown-menu */
+    }
+
+    .sub-category-detail-section .sub-category-column {
+        /* Các thuộc tính này sẽ bị ghi đè bởi grid-template-columns */
+        width: 100%; /* Sẽ được điều chỉnh bởi grid */
+        display: flex;
+        flex-direction: column; /* Xếp chồng các mục theo chiều dọc trong mỗi cột */
+        gap: 10px; /* Khoảng cách giữa các mục trong một cột */
+        box-sizing: border-box;
+        padding: 0; /* Loại bỏ padding từ đây */
+    }
+
+.sub-category-item-link {
+    display: flex; /* Chuyển sang flex ngang */
+    flex-direction: row; /* Hình ảnh và văn bản trên cùng một dòng */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    text-align: left; /* Căn lề trái cho text */
+    text-decoration: none;
+    color: #333;
+    padding: 5px; /* Giảm padding */
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+    .sub-category-item-link:hover {
+        background-color: #f0f0f0;
+        color: #000;
+    }
+
+    .sub-category-item-link img {
+        /* ĐIỀU CHỈNH KÍCH THƯỚC HÌNH ẢNH SẢN PHẨM BÉ HƠN NỮA */
+        width: 30px; /* Kích thước nhỏ hơn */
+        height: 30px; /* Kích thước nhỏ hơn */
+        object-fit: contain; /* Đảm bảo hình ảnh vừa vặn mà không bị cắt xén, giữ tỷ lệ khung hình */
+        border-radius: 4px; /* Bo góc nhẹ cho hình ảnh */
+        margin-right: 0.5rem; /* Khoảng cách giữa hình ảnh và văn bản */
+        margin-bottom: 0; /* Loại bỏ margin dưới */
+    }
+
+    .sub-category-item-link p {
+        /* ĐIỀU CHỈNH KÍCH THƯỚC FONT CHỮ BÉ HƠN NỮA */
+        font-size: 0.7rem;
+        margin: 0; /* Loại bỏ lề mặc định của đoạn văn */
+        white-space: normal; /* Cho phép văn bản xuống dòng */
+        line-height: 1.2;
+    }
+
+/* Style for the back button in sub-category header */
+.sub-category-header {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px; /* Padding cho tiêu đề */
+    border-bottom: 1px solid #eee; /* Đường phân cách */
+    margin-bottom: 15px; /* Khoảng cách dưới tiêu đề */
+}
+
+    .sub-category-header .btn-back-to-main-category {
+        background: none;
+        border: none;
+        color: #333;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 0;
+    }
+
+        .sub-category-header .btn-back-to-main-category i {
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .sub-category-header .btn-back-to-main-category:hover {
+            color: #000;
+        }
+
+
+/* -------------------------------------------------------------------------- */
+/* LANGUAGE DROPDOWN STYLES                        */
+/* -------------------------------------------------------------------------- */
+
+/* Styles for the language dropdown menu specifically */
+.navbar-nav .dropdown-menu-end {
+    border-radius: 6px; /* Bo góc nhẹ */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); /* Bóng đổ mềm mại hơn */
+    border: 1px solid #f0f0f0; /* Viền nhẹ và sáng hơn */
+    padding: 8px 0; /* Padding trên dưới cho toàn bộ dropdown */
+    width: 160px; /* Đảm bảo chiều rộng tối thiểu */
+    right: 0; /* Căn chỉnh với cạnh phải của phần tử cha (li.nav-item.dropdown) */
+    left: auto; /* Đảm bảo không có xung đột với thuộc tính left */
+    top: 100%; /* Đảm bảo dropdown nằm ngay dưới phần tử kích hoạt */
+    position: absolute; /* Đảm bảo vị trí tương đối với phần tử cha */
+}
+
+    .navbar-nav .dropdown-menu-end .dropdown-item {
+        padding: 8px 20px; /* Padding cho mỗi item */
+        font-size: 1rem; /* Kích thước chữ */
+        color: #333; /* Màu chữ */
+        display: flex; /* Sử dụng flexbox để căn chỉnh icon và text */
+        justify-content: space-between; /* Đẩy text và icon ra hai phía */
+        align-items: center; /* Căn giữa theo chiều dọc */
+    }
+
+        .navbar-nav .dropdown-menu-end .dropdown-item:hover {
+            background-color: #f5f5f5; /* Nền khi hover */
+        }
+
+        .navbar-nav .dropdown-menu-end .dropdown-item .fas.fa-check {
+            font-size: 0.9rem; /* Kích thước dấu tích */
+            color: #007bff; /* Màu xanh cho dấu tích */
+            margin-left: 15px; /* Khoảng cách với chữ */
+        }
+
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIVE ADJUSTMENTS                           */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+    .navbar .dropdown-menu {
+        min-width: unset;
+        width: 100%;
+        left: 0;
+        transform: none;
+        padding: 0.5rem;
+    }
+
+    .mega-menu-content {
+        flex-direction: column; /* Trên mobile, các tab và nội dung xếp dọc */
+    }
+
+    .category-tabs-container {
+        flex: none;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        margin-right: 0;
+        padding-right: 0;
+        padding-bottom: 0.5rem;
+        display: flex; /* Cho các tab hiển thị ngang trên mobile */
+        overflow-x: auto; /* Cuộn ngang nếu quá nhiều tab */
+        white-space: nowrap; /* Ngăn các tab xuống dòng */
+    }
+
+    .category-tab {
+        padding: 0.5rem 1rem; /* Điều chỉnh padding cho tab trên mobile */
+    }
+
+    .mega-menu-category-content {
+        grid-template-columns: repeat(2, 1fr); /* 2 cột trên mobile */
+        padding-left: 0;
+        margin-top: 1rem;
+        max-width: 100%; /* Đảm bảo chiếm toàn bộ chiều rộng */
+    }
+
+    #sub-category-items-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 cột sản phẩm con trên mobile */
+        gap: 1rem;
+        max-width: 100%; /* Đảm bảo chiếm toàn bộ chiều rộng */
+    }
+
+    .sub-category-detail-section .dropdown-menu-columns {
+        grid-template-columns: repeat(2, 1fr); /* 2 cột sản phẩm con trên mobile */
+        gap: 1rem;
+        max-width: 100%; /* Đảm bảo chiếm toàn bộ chiều rộng */
+    }
+
+    .sub-category-column {
+        min-width: unset;
+        max-width: unset;
+        width: 100%; /* Mỗi cột chiếm toàn bộ chiều rộng */
+    }
+}

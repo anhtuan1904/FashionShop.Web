@@ -3,6 +3,7 @@ using FashionShop.Web.Models; // Import namespace của Models
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore; // Cần thiết cho .ToListAsync()
 using System.Diagnostics;
+using System.Threading.Tasks; // Cần thiết cho Task
 
 namespace FashionShop.Web.Controllers
 {
@@ -49,7 +50,60 @@ namespace FashionShop.Web.Controllers
         public IActionResult Legal()
         {
             // Dựa trên ảnh mẫu UniQlo, trang Legal chứa các mục pháp lý & quyền riêng tư
+            ViewData["Title"] = "Pháp Lý & Quyền Riêng Tư";
             return View(); // Views/Home/Legal.cshtml
+        }
+
+        // ----------------------------------------------------
+        // THÊM CÁC ACTION CHI TIẾT CHO CÁC MỤC TRỢ GIÚP & PHÁP LÝ
+        // ----------------------------------------------------
+
+        // Trang thông tin Vận chuyển/Giao hàng
+        [HttpGet]
+        public IActionResult Shipping()
+        {
+            ViewData["Title"] = "Thông Tin Vận Chuyển";
+            return View(); // Views/Home/Shipping.cshtml
+        }
+
+        // Trang thông tin Trả hàng/Hoàn tiền
+        [HttpGet]
+        public IActionResult Returns()
+        {
+            ViewData["Title"] = "Chính Sách Trả Hàng & Hoàn Tiền";
+            return View(); // Views/Home/Returns.cshtml
+        }
+
+        // Trang thông tin Thanh toán
+        [HttpGet]
+        public IActionResult Payment()
+        {
+            ViewData["Title"] = "Các Phương Thức Thanh Toán";
+            return View(); // Views/Home/Payment.cshtml
+        }
+
+        // Trang Hỏi Đáp Thường Gặp
+        [HttpGet]
+        public IActionResult FAQ()
+        {
+            ViewData["Title"] = "Câu Hỏi Thường Gặp";
+            return View(); // Views/Home/FAQ.cshtml
+        }
+
+        // Trang Chính sách Quyền riêng tư (Thường là chi tiết của Legal)
+        [HttpGet]
+        public IActionResult PrivacyPolicy()
+        {
+            ViewData["Title"] = "Chính Sách Quyền Riêng Tư";
+            return View(); // Views/Home/PrivacyPolicy.cshtml
+        }
+
+        // Trang Điều khoản và Điều kiện sử dụng
+        [HttpGet]
+        public IActionResult TermsAndConditions()
+        {
+            ViewData["Title"] = "Điều Khoản và Điều Kiện Sử Dụng";
+            return View(); // Views/Home/TermsAndConditions.cshtml
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
