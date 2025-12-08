@@ -1,0 +1,1108 @@
+﻿@model IEnumerable<FashionShop.Web.Areas.Admin.Models.ViewModels.Stock.StockVoucherListItemViewModel>
+
+@{
+    ViewBag.Title = "Quản lý Nhập / Xuất hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Ẩn thanh đen "Admin Panel" phía trên */
+    .sb-topnav {
+        display: none !important;
+    }
+
+    /* Ẩn menu bên trái */
+    #layoutSidenav_nav,
+    .sb-sidenav-footer {
+        display: none !important;
+    }
+
+    /* Cho nội dung chạy full width, không chừa chỗ sidebar */
+    #layoutSidenav_content {
+        margin-left: 0 !important;
+    }
+
+    /* Bỏ khoảng padding-top dành cho topnav cũ */
+    body.sb-nav-fixed {
+        padding-top: 0 !important;
+    }
+</style>
+
+
+<style>
+    /* ====== RESET & BASE ====== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Helvetica Neue", Arial, "Hiragino Sans", sans-serif;
+        background: #ffffff;
+    }
+
+    /* ====== TOP BAR - UNIQLO STYLE ====== */
+    .admin-topbar {
+        background: #000000;
+        color: #ffffff;
+        padding: 8px 0;
+        border-bottom: 1px solid #333;
+    }
+
+    .admin-topbar-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .admin-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #ffffff;
+    }
+
+    .admin-brand-icon {
+        width: 24px;
+        height: 24px;
+        background: #d32f2f;
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .admin-brand-text {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    .admin-user-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .admin-user-name {
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .admin-user-name i {
+            font-size: 14px;
+        }
+
+    .admin-topbar-link {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border: 1px solid rgba(255,255,255,0.3);
+        transition: all 0.3s ease;
+    }
+
+        .admin-topbar-link:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+    /* ====== MAIN NAVIGATION ====== */
+    .admin-nav {
+        background: #ffffff;
+        border-bottom: 1px solid #e5e5e5;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .admin-nav-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .admin-nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 4px;
+    }
+
+    .admin-nav-item {
+        position: relative;
+    }
+
+    .admin-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 18px 20px;
+        color: #333333;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+    }
+
+        .admin-nav-link:hover {
+            color: #000000;
+            background: #fafafa;
+        }
+
+        .admin-nav-link.active {
+            color: #000000;
+            font-weight: 500;
+            border-bottom-color: #d32f2f;
+        }
+
+        .admin-nav-link i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+    /* Dropdown Menu */
+    .admin-nav-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        min-width: 200px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .admin-nav-item:hover .admin-nav-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .admin-nav-dropdown-link {
+        display: block;
+        padding: 12px 20px;
+        color: #666666;
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: 0.3px;
+        transition: all 0.2s ease;
+        border-left: 3px solid transparent;
+    }
+
+        .admin-nav-dropdown-link:hover {
+            background: #fafafa;
+            color: #000000;
+            border-left-color: #d32f2f;
+        }
+
+    /* Page Header */
+    .admin-page-header {
+        background: #fafafa;
+        border-bottom: 1px solid #e5e5e5;
+        padding: 24px 0;
+    }
+
+    .admin-page-header-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .admin-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        color: #999999;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+        .admin-breadcrumb a {
+            color: #666666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+            .admin-breadcrumb a:hover {
+                color: #000000;
+            }
+
+        .admin-breadcrumb span {
+            color: #cccccc;
+        }
+
+    .admin-page-title {
+        font-size: 28px;
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        color: #000000;
+    }
+
+    /* Mobile Menu Toggle */
+    .admin-mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: #333333;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 10px;
+    }
+
+    /* ====== STOCK PAGE CONTENT ====== */
+    .stock-page {
+        padding: 40px 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+        font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        background: #ffffff;
+    }
+
+    /* Header Section */
+    .stock-header-top {
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .stock-header-sub {
+        color: #666666;
+        font-size: 14px;
+        font-weight: 300;
+        letter-spacing: 0.3px;
+        line-height: 1.6;
+    }
+
+    .stock-tags {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+    }
+
+    .stock-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #f4f4f4;
+        padding: 6px 14px;
+        font-size: 11px;
+        color: #333333;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    /* Action Cards Grid */
+    .stock-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+    }
+
+    .stock-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        padding: 0;
+        overflow: hidden;
+        transition: box-shadow 0.3s ease;
+    }
+
+        .stock-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+    .stock-card-header {
+        padding: 28px 24px 20px;
+        background: #fafafa;
+    }
+
+    .stock-card-icon-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .stock-card-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .stock-card-import .stock-card-icon {
+        background: #000000;
+        color: #ffffff;
+    }
+
+    .stock-card-export .stock-card-icon {
+        background: #d32f2f;
+        color: #ffffff;
+    }
+
+    .stock-card-title {
+        font-size: 20px;
+        font-weight: 500;
+        margin: 0;
+        color: #000000;
+        letter-spacing: 0.3px;
+    }
+
+    .stock-card-subtitle {
+        font-size: 12px;
+        color: #999999;
+        margin-top: 4px;
+        font-weight: 300;
+    }
+
+    .stock-card-body {
+        padding: 24px;
+    }
+
+    .stock-card-desc {
+        font-size: 14px;
+        color: #333333;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        font-weight: 300;
+    }
+
+    .stock-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px 0;
+    }
+
+        .stock-card ul li {
+            font-size: 13px;
+            color: #666666;
+            padding: 8px 0 8px 20px;
+            position: relative;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+            .stock-card ul li:before {
+                content: "•";
+                position: absolute;
+                left: 0;
+                color: #999999;
+            }
+
+    .stock-card-footer {
+        padding: 0 24px 28px;
+    }
+
+    /* Uniqlo Style Buttons */
+    .btn-stock {
+        width: 100%;
+        padding: 14px 24px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .btn-stock-import {
+        background: #000000;
+        color: #ffffff;
+    }
+
+        .btn-stock-import:hover {
+            background: #333333;
+        }
+
+    .btn-stock-export {
+        background: #d32f2f;
+        color: #ffffff;
+    }
+
+        .btn-stock-export:hover {
+            background: #b71c1c;
+        }
+
+    /* Info Box - Uniqlo Style */
+    .stock-info {
+        background: #fafafa;
+        border-left: 3px solid #000000;
+        padding: 24px 32px;
+        margin-top: 24px;
+    }
+
+    .stock-info-title {
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 16px;
+        color: #000000;
+        letter-spacing: 0.3px;
+    }
+
+    .stock-info ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .stock-info li {
+        font-size: 13px;
+        color: #666666;
+        padding: 10px 0 10px 24px;
+        position: relative;
+        line-height: 1.7;
+        font-weight: 300;
+    }
+
+        .stock-info li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #d32f2f;
+            font-weight: 500;
+        }
+
+    .stock-info b {
+        color: #000000;
+        font-weight: 500;
+    }
+
+    /* ====== LIST SECTION (DANH SÁCH PHIẾU) ====== */
+    .stock-list-section {
+        margin-top: 32px;
+    }
+
+    .stock-list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 16px;
+    }
+
+    .stock-list-title {
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .stock-list-sub {
+        font-size: 12px;
+        color: #666;
+    }
+
+    .stock-summary-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .stock-summary-card {
+        border-radius: 6px;
+        border: 1px solid #e5e5e5;
+        background-color: #fff;
+        padding: 12px 16px;
+    }
+
+    .stock-summary-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #999;
+        letter-spacing: .08em;
+        margin-bottom: 4px;
+    }
+
+    .stock-summary-value {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .stock-summary-value-small {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .stock-table-container {
+        border-radius: 8px;
+        border: 1px solid #e5e5e5;
+        background-color: #fff;
+        overflow: hidden;
+    }
+
+    .stock-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .stock-table thead {
+            background-color: #fafafa;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: .08em;
+        }
+
+        .stock-table th,
+        .stock-table td {
+            vertical-align: middle;
+            padding: 10px 14px;
+            font-size: 13px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .stock-table tr:hover {
+            background-color: #fafafa;
+        }
+
+    .voucher-code {
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .badge-type-import,
+    .badge-type-export {
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 11px;
+        text-transform: uppercase;
+        display: inline-block;
+    }
+
+    .badge-type-import {
+        background-color: #0d6efd1a;
+        color: #0d6efd;
+    }
+
+    .badge-type-export {
+        background-color: #dc35451a;
+        color: #dc3545;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @@media (max-width: 768px) {
+        .admin-topbar-content {
+            padding: 0 12px;
+        }
+
+        .admin-brand-text {
+            font-size: 10px;
+        }
+
+        .admin-user-name {
+            display: none;
+        }
+
+        .admin-nav-content {
+            padding: 0 12px;
+        }
+
+        .admin-mobile-toggle {
+            display: block;
+        }
+
+        .admin-nav-menu {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            gap: 0;
+        }
+
+            .admin-nav-menu.active {
+                display: flex;
+            }
+
+        .admin-nav-link {
+            padding: 14px 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .admin-nav-dropdown {
+            position: static;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            border: none;
+            box-shadow: none;
+            background: #fafafa;
+        }
+
+        .admin-page-header-content {
+            padding: 0 12px;
+        }
+
+        .admin-page-title {
+            font-size: 22px;
+        }
+
+        .stock-page {
+            padding: 24px 16px;
+        }
+
+        .stock-actions {
+            grid-template-columns: 1fr;
+        }
+
+        .stock-info {
+            padding: 20px 16px;
+        }
+    }
+</style>
+
+<!-- Top Bar -->
+<div class="admin-topbar">
+    <div class="admin-topbar-content">
+        <a href="#" class="admin-brand">
+            <div class="admin-brand-icon">
+                <i class="fas fa-store"></i>
+            </div>
+            <span class="admin-brand-text">Admin Panel</span>
+        </a>
+
+        <div class="admin-user-info">
+            <span class="admin-user-name">
+                <i class="fas fa-user-circle"></i>
+                Kho (Test)
+            </span>
+            <a href="#" class="admin-topbar-link">Settings</a>
+            <a href="#" class="admin-topbar-link">Logout</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Navigation -->
+<nav class="admin-nav">
+    <div class="admin-nav-content">
+        <button class="admin-mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="admin-nav-menu">
+            <li class="admin-nav-item">
+                <a href="#" class="admin-nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li class="admin-nav-item">
+                <a href="#" class="admin-nav-link">
+                    <i class="fas fa-boxes"></i>
+                    Quản lý
+                </a>
+                <div class="admin-nav-dropdown">
+                    <a href="#" class="admin-nav-dropdown-link">Sản phẩm</a>
+                    <a href="#" class="admin-nav-dropdown-link">Danh mục</a>
+                    <a href="#" class="admin-nav-dropdown-link">Đơn hàng</a>
+                    <a href="#" class="admin-nav-dropdown-link">Người dùng</a>
+                </div>
+            </li>
+
+            <li class="admin-nav-item">
+                <a href="#" class="admin-nav-link active">
+                    <i class="fas fa-warehouse"></i>
+                    Nhập / Xuất hàng
+                </a>
+            </li>
+
+            <li class="admin-nav-item">
+                <a href="#" class="admin-nav-link">
+                    <i class="fas fa-users"></i>
+                    Người dùng
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Page Header / Breadcrumb -->
+<div class="admin-page-header">
+    <div class="admin-page-header-content">
+        <div class="admin-breadcrumb">
+            <a href="#">Cột tới</a>
+            <span>/</span>
+            <a href="#">Dashboard</a>
+            <span>/</span>
+            <span>Quản lý Nhập / Xuất hàng</span>
+        </div>
+        <h1 class="admin-page-title">Quản lý Nhập / Xuất hàng</h1>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="stock-page">
+    <!-- Header -->
+    <div class="stock-header-top">
+        <div class="stock-header-sub">
+            Theo dõi và tạo phiếu nhập / xuất để hệ thống tự động cập nhật tồn kho.
+        </div>
+        <div class="stock-tags">
+            <span class="stock-tag">
+                <i class="fas fa-tshirt"></i>
+                Fashion Shop
+            </span>
+            <span class="stock-tag">
+                <i class="fas fa-flask"></i>
+                Test Mode
+            </span>
+        </div>
+    </div>
+
+    <!-- Action Cards -->
+    <div class="stock-actions">
+        <!-- Nhập hàng -->
+        <div class="stock-card stock-card-import">
+            <div class="stock-card-header">
+                <div class="stock-card-icon-wrapper">
+                    <div class="stock-card-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div>
+                        <div class="stock-card-title">Nhập hàng</div>
+                        <div class="stock-card-subtitle">Stock Import</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stock-card-body">
+                <div class="stock-card-desc">
+                    Tạo phiếu nhập khi nhận hàng từ nhà cung cấp. Hệ thống sẽ tự động cộng số lượng vào tồn kho theo từng sản phẩm.
+                </div>
+
+                <ul>
+                    <li>Chọn nhà cung cấp (Supplier)</li>
+                    <li>Thêm nhiều dòng sản phẩm trong một phiếu</li>
+                    <li>Tự động tính tổng giá trị phiếu nhập</li>
+                </ul>
+            </div>
+
+            <div class="stock-card-footer">
+                <a class="btn-stock btn-stock-import"
+                   href="@Url.Action("Import", "Stock", new { area = "Admin" })">
+                    <i class="fas fa-plus-circle"></i>
+                    Tạo phiếu nhập
+                </a>
+            </div>
+        </div>
+
+        <!-- Xuất hàng -->
+        <div class="stock-card stock-card-export">
+            <div class="stock-card-header">
+                <div class="stock-card-icon-wrapper">
+                    <div class="stock-card-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div>
+                        <div class="stock-card-title">Xuất hàng</div>
+                        <div class="stock-card-subtitle">Stock Export</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stock-card-body">
+                <div class="stock-card-desc">
+                    Giao hàng cho khách hoặc điều chuyển kho. Hệ thống sẽ tự động trừ tồn kho và không cho phép xuất vượt quá số lượng hiện có.
+                </div>
+
+                <ul>
+                    <li>Chọn sản phẩm / biến thể cần xuất</li>
+                    <li>Kiểm tra tồn kho trước khi chấp nhận</li>
+                    <li>Tự động trừ StockQuantity của ProductVariant</li>
+                </ul>
+            </div>
+
+            <div class="stock-card-footer">
+                <a class="btn-stock btn-stock-export"
+                   href="@Url.Action("Export", "Stock", new { area = "Admin" })">
+                    <i class="fas fa-minus-circle"></i>
+                    Tạo phiếu xuất
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- DANH SÁCH PHIẾU ĐÃ TẠO -->
+    <div class="stock-list-section">
+        <div class="stock-list-header">
+            <div>
+                <div class="stock-list-title">Danh sách phiếu đã tạo</div>
+                <div class="stock-list-sub">
+                    Bao gồm cả phiếu nhập hàng và phiếu xuất hàng, sắp xếp theo thời gian mới nhất.
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="stock-summary-row">
+            <div class="stock-summary-card">
+                <div class="stock-summary-label">Tổng số phiếu</div>
+                <div class="stock-summary-value">
+                    @(Model?.Count() ?? 0)
+                </div>
+            </div>
+            <div class="stock-summary-card">
+                <div class="stock-summary-label">Tổng giá trị nhập</div>
+                <div class="stock-summary-value-small">
+                    @(Model?.Where(x => x.Type == "Import").Sum(x => x.TotalAmount).ToString("N0") ?? "0") đ
+                </div>
+            </div>
+            <div class="stock-summary-card">
+                <div class="stock-summary-label">Tổng giá trị xuất</div>
+                <div class="stock-summary-value-small">
+                    @(Model?.Where(x => x.Type == "Export").Sum(x => x.TotalAmount).ToString("N0") ?? "0") đ
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="stock-table-container">
+            <table class="stock-table">
+                <thead>
+                    <tr>
+                        <th style="width: 120px;">Mã phiếu</th>
+                        <th style="width: 110px;">Loại</th>
+                        <th style="width: 150px;">Ngày</th>
+                        <th>Nhà cung cấp / Đối tác</th>
+                        <th style="width: 160px;" class="text-end">Tổng tiền</th>
+                        <th style="width: 120px;">Người tạo</th>
+                        <th style="width: 80px;" class="text-end">Chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" style="text-align:center; padding:18px 0; color:#777;">
+                                Chưa có phiếu nhập / xuất nào được tạo.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.OrderByDescending(m => m.Date))
+                        {
+                            <tr>
+                                <td>
+                                    <span class="voucher-code">@item.Code</span>
+                                </td>
+                                <td>
+                                    @if (item.Type == "Import")
+                                    {
+                                        <span class="badge-type-import">Phiếu nhập</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-type-export">Phiếu xuất</span>
+                                    }
+                                </td>
+                                <td>@item.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@item.PartnerName</td>
+                                <td style="text-align:right;">@item.TotalAmount.ToString("N0") đ</td>
+                                <td>@item.CreatedBy</td>
+                                <td style="text-align:right;">
+                                    <button type="button"
+                                            class="btn btn-link btn-sm text-decoration-none btn-view-detail"
+                                            data-id="@item.Id"
+                                            data-type="@item.Type">
+                                        Chi tiết
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="stock-info">
+        <div class="stock-info-title">HƯỚNG DẪN SỬ DỤNG</div>
+        <ul>
+            <li>Chọn <b>Nhập hàng</b> khi nhận hàng từ nhà cung cấp – hệ thống sẽ cộng tồn kho.</li>
+            <li>Chọn <b>Xuất hàng</b> khi giao hàng cho khách hoặc điều chuyển – hệ thống sẽ trừ tồn kho.</li>
+            <li>Toàn bộ dữ liệu được lưu vào <b>StockImports / StockImportDetails</b> và <b>StockExports / StockExportDetails</b>.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Modal chi tiết phiếu -->
+<div class="modal fade" id="voucherDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="voucherModalTitle">Chi tiết phiếu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="voucherModalMeta" class="mb-3 small text-muted"></div>
+
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 60px;">Mã VT</th>
+                                <th>Sản phẩm</th>
+                                <th style="width: 80px;">Màu</th>
+                                <th style="width: 70px;">Size</th>
+                                <th style="width: 90px;" class="text-end">SL</th>
+                                <th style="width: 120px;" class="text-end">Đơn giá</th>
+                                <th style="width: 130px;" class="text-end">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody id="voucherModalBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.admin-mobile-toggle')?.addEventListener('click', function () {
+            document.querySelector('.admin-nav-menu')?.classList.toggle('active');
+        });
+
+        // ====== POPUP CHI TIẾT PHIẾU ======
+        const importDetailUrl = '@Url.Action("ImportDetail", "StockApi", new { area = "Admin" })';
+        const exportDetailUrl = '@Url.Action("ExportDetail", "StockApi", new { area = "Admin" })';
+
+        function formatMoney(value) {
+            if (value == null) return "0 đ";
+            try {
+                return value.toLocaleString('vi-VN') + ' đ';
+            } catch {
+                return value + ' đ';
+            }
+        }
+
+        function formatDate(isoString) {
+            if (!isoString) return '';
+            const d = new Date(isoString);
+            if (isNaN(d.getTime())) return isoString;
+            const pad = n => n.toString().padStart(2, '0');
+            return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear()
+                + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        }
+
+        document.querySelectorAll('.btn-view-detail').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const id = this.dataset.id;
+                const type = this.dataset.type; // "Import" hoặc "Export"
+                const baseUrl = type === 'Import' ? importDetailUrl : exportDetailUrl;
+                const url = baseUrl + '?id=' + encodeURIComponent(id);
+
+                fetch(url)
+                    .then(r => r.json())
+                    .then(res => {
+                        if (!res.success) {
+                            alert(res.message || 'Không lấy được chi tiết phiếu.');
+                            return;
+                        }
+
+                        const d = res.data;
+
+                        // Title + badge
+                        const titleEl = document.getElementById('voucherModalTitle');
+                        titleEl.innerHTML = '';
+
+                        const codeSpan = document.createElement('span');
+                        codeSpan.textContent = d.code;
+                        codeSpan.style.fontWeight = '600';
+                        codeSpan.style.marginRight = '8px';
+                        titleEl.appendChild(codeSpan);
+
+                        const badge = document.createElement('span');
+                        badge.textContent = (d.type === 'Import' ? 'Phiếu nhập' : 'Phiếu xuất');
+                        badge.className = 'badge ' + (d.type === 'Import' ? 'bg-primary' : 'bg-danger');
+                        badge.style.borderRadius = '999px';
+                        badge.style.fontSize = '11px';
+                        badge.style.textTransform = 'uppercase';
+                        titleEl.appendChild(badge);
+
+                        // Meta
+                        const metaEl = document.getElementById('voucherModalMeta');
+                        metaEl.innerHTML =
+                            '<div><strong>Ngày:</strong> ' + formatDate(d.date) + '</div>' +
+                            '<div><strong>Đối tác:</strong> ' + (d.partnerName || '') + '</div>' +
+                            '<div><strong>Tổng tiền:</strong> ' + formatMoney(d.totalAmount) + '</div>' +
+                            '<div><strong>Người tạo:</strong> ' + (d.createdBy || 'Admin') + '</div>';
+
+                        // Table body
+                        const tbody = document.getElementById('voucherModalBody');
+                        tbody.innerHTML = '';
+
+                        if (!d.items || d.items.length === 0) {
+                            const tr = document.createElement('tr');
+                            const td = document.createElement('td');
+                            td.colSpan = 7;
+                            td.className = 'text-center text-muted py-3';
+                            td.textContent = 'Phiếu này chưa có dòng sản phẩm nào.';
+                            tr.appendChild(td);
+                            tbody.appendChild(tr);
+                        } else {
+                            d.items.forEach(item => {
+                                const tr = document.createElement('tr');
+
+                                tr.innerHTML =
+                                    '<td>' + (item.productVariantId ?? '') + '</td>' +
+                                    '<td>' + (item.productName ?? '') + '</td>' +
+                                    '<td>' + (item.color ?? '') + '</td>' +
+                                    '<td>' + (item.size ?? '') + '</td>' +
+                                    '<td class="text-end">' + (item.quantity ?? 0) + '</td>' +
+                                    '<td class="text-end">' + formatMoney(item.unitPrice) + '</td>' +
+                                    '<td class="text-end">' + formatMoney(item.lineTotal) + '</td>';
+
+                                tbody.appendChild(tr);
+                            });
+                        }
+
+                        const modalEl = document.getElementById('voucherDetailModal');
+                        const modal = new bootstrap.Modal(modalEl);
+                        modal.show();
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        alert('Lỗi khi tải chi tiết phiếu.');
+                    });
+            });
+        });
+    </script>
+}

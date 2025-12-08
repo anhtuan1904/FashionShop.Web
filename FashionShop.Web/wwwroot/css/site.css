@@ -1,0 +1,182 @@
+﻿html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    /* padding-top: 56px; */ /* Xóa hoặc comment dòng này, chúng ta sẽ dùng margin-top cho main-content-wrapper */
+}
+
+/* Custom CSS cho Navbar trong suốt */
+.navbar-transparent {
+    background-color: rgba(0, 0, 0, 0.3) !important; /* Nền đen trong suốt 30% */
+    transition: background-color 0.3s ease-in-out; /* Hiệu ứng chuyển đổi mượt mà */
+    padding-top: 1rem; /* Tăng padding trên dưới cho navbar */
+    padding-bottom: 1rem;
+}
+
+/* Đảm bảo màu chữ và icon của navbar sáng trên nền tối */
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important; /* Màu trắng hơi mờ */
+    font-weight: 600; /* Chữ đậm hơn */
+    text-transform: uppercase; /* Chữ in hoa */
+    margin: 0 15px; /* Khoảng cách giữa các mục menu */
+}
+
+    .navbar-dark .navbar-nav .nav-link:hover,
+    .navbar-dark .navbar-nav .nav-link.active {
+        color: rgba(255, 255, 255, 1) !important; /* Trắng hoàn toàn khi hover/active */
+    }
+
+
+
+/* Điều chỉnh padding-top cho nội dung chính để tránh bị Navbar che khuất */
+/* Chúng ta sẽ đặt nội dung chính vào một div có class này */
+.main-content-wrapper {
+    margin-top: -80px; /* Đẩy nội dung chính lên để banner nằm dưới navbar */
+    /* Giá trị này cần được điều chỉnh tùy thuộc vào chiều cao thực tế của Navbar */
+}
+
+/* Carousel Banner */
+#mainCarousel {
+    height: 100vh; /* Chiều cao bằng 100% viewport height */
+    min-height: 500px; /* Chiều cao tối thiểu */
+    position: relative;
+}
+
+.carousel-item {
+    height: 100vh; /* Chiều cao bằng 100% viewport height */
+    background: no-repeat center center scroll;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    position: relative;
+}
+
+.carousel-caption {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    text-align: left;
+    width: 50%;
+    max-width: 600px;
+    color: white; /* Chữ màu trắng */
+    padding: 0;
+    z-index: 10;
+    /* THÊM LẠI HOẶC ĐẢM BẢO CÓ DÒNG NÀY */
+    background-color: rgba(0, 0, 0, 0.5); /* Nền đen trong suốt 50% */
+    padding: 20px; /* Thêm padding cho khung chữ */
+    border-radius: 8px; /* Bo góc nhẹ */
+}
+
+    .carousel-caption p {
+        margin-bottom: 0.5rem; /* Khoảng cách giữa các dòng text */
+    }
+
+    .carousel-caption h5 {
+        font-size: 3.5rem; /* Kích thước chữ lớn */
+        font-weight: bold;
+        line-height: 1.1; /* Điều chỉnh khoảng cách dòng */
+        margin-bottom: 1rem;
+    }
+
+    .carousel-caption .lead {
+        font-size: 1.25rem;
+        font-weight: normal;
+    }
+
+    .carousel-caption .price-text {
+        font-size: 2.5rem; /* Kích thước chữ cho giá */
+        font-weight: bold;
+        color: white; /* Màu trắng cho giá */
+        margin-top: 1.5rem;
+    }
+
+/* Ẩn các nút điều hướng mũi tên mặc định của Bootstrap nếu không muốn */
+.carousel-control-prev,
+.carousel-control-next {
+    display: none;
+}
+
+/* Tùy chỉnh các chấm tròn điều hướng của Carousel */
+.carousel-indicators-custom {
+    position: absolute;
+    right: 30px; /* Căn lề phải */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15; /* Đảm bảo nằm trên banner */
+    display: flex;
+    flex-direction: column; /* Xếp dọc */
+    list-style: none; /* Bỏ dấu chấm */
+    margin: 0;
+    padding: 0;
+}
+
+    .carousel-indicators-custom button {
+        width: 8px; /* Kích thước chấm tròn */
+        height: 8px;
+        border-radius: 50%; /* Hình tròn */
+        background-color: rgba(255, 255, 255, 0.5); /* Màu trắng mờ */
+        border: none;
+        margin-bottom: 10px; /* Khoảng cách giữa các chấm */
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+        .carousel-indicators-custom button.active {
+            background-color: rgba(255, 255, 255, 1); /* Trắng đậm khi active */
+            transform: scale(1.2); /* Phóng to nhẹ khi active */
+        }
+
+
+/* Các nút điều hướng dưới cùng (Home, Search, Account) */
+.bottom-nav-icons {
+    background-color: rgba(0, 0, 0, 0.7); /* Tăng độ đậm của nền đen trong suốt */
+    width: 100%;
+    z-index: 100;
+    padding: 10px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+}
+
+.nav-icon-btn {
+    color: rgba(255, 255, 255, 0.9); /* Tăng độ sáng của icon */
+    font-size: 1.5rem;
+    margin: 0 20px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+    .nav-icon-btn:hover,
+    .nav-icon-btn.active {
+        color: white; /* Màu icon sáng khi hover hoặc active */
+    }
+
+/* Các phần nội dung dưới banner */
+.content-section {
+    padding-top: 50px; /* Khoảng cách từ dưới banner */
+    background-color: #f8f8f8; /* Màu nền cho các phần nội dung dưới */
+    min-height: 500px; /* Đảm bảo có chiều cao để cuộn */
+}
+
+/* Đảm bảo hình ảnh sản phẩm trong card có kích thước hợp lý */
+.card-img-top {
+    height: 200px; /* Chiều cao cố định cho ảnh sản phẩm */
+    object-fit: cover; /* Đảm bảo ảnh không bị méo */
+}

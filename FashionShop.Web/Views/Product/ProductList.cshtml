@@ -1,0 +1,178 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "ĐỒ MẶC NGOÀI";
+}
+
+<!-- Main Header with Logo and Icons -->
+<header class="new-header">
+    <div class="new-main-header container-fluid">
+        <div class="d-flex align-items-center">
+            <a href="/">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Uniqlo_logo.svg/1200px-Uniqlo_logo.svg.png" alt="Uniqlo Logo" />
+            </a>
+        </div>
+        <ul class="navbar-nav flex-row">
+            <li class="nav-item">
+                <a class="nav-link" href="#"><i class="fas fa-heart"></i></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#"><i class="fas fa-shopping-cart"></i></a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Sub-navigation bar with smaller categories -->
+    <div class="new-sub-nav">
+        <a href="#" class="nav-link active">Áo khoác Casual</a>
+        <a href="#" class="nav-link">Áo khoác & Áo Blazer</a>
+        <a href="#" class="nav-link">Áo choàng dáng dài</a>
+        <a href="#" class="nav-link">PUFFTECH</a>
+        <a href="#" class="nav-link">Áo khoác Down</a>
+    </div>
+</header>
+
+<div class="product-list-container container">
+    <h1 class="category-main-title">ĐỒ MẶC NGOÀI</h1>
+
+    <!-- Filter and Sort Bar -->
+    <div class="filter-and-sort-bar">
+        <div class="d-flex align-items-center gap-3">
+            <p class="product-count m-0">34 sản phẩm</p>
+            <div class="filter-group">
+                <div class="dropdown filter-item">
+                    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Danh mục
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown filter-item">
+                    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Chương trình khuyến mãi
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown filter-item">
+                    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Kích cỡ
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown filter-item">
+                    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Màu sắc
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown filter-item">
+                    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Giá
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="sort-by-section d-flex align-items-center gap-2">
+            <i class="fas fa-filter text-secondary"></i>
+            <span class="text-secondary">Sắp xếp theo</span>
+            <div class="dropdown filter-item">
+                <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Mới nhất
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Giá tăng dần</a></li>
+                    <li><a class="dropdown-item" href="#">Giá giảm dần</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Listing Grid -->
+    <div class="product-grid">
+        <!-- Sample Product Card -->
+        <div class="product-card">
+            <img src="https://placehold.co/600x600/e0e0e0/ffffff?text=Product" class="card-img-top" alt="Product Image">
+            <div class="card-body">
+                <div class="product-card-colors">
+                    <div class="color-swatch bg-dark"></div>
+                    <div class="color-swatch bg-white"></div>
+                    <div class="color-swatch" style="background-color: #ff99cc;"></div>
+                </div>
+                <h5 class="card-title">Áo Khoác Chống Tia UV Bỏ Túi Hoa Tiết</h5>
+                <p class="card-text">784.000 VND</p>
+            </div>
+        </div>
+
+        <!-- Repeat the sample product card for a full grid effect -->
+        <div class="product-card">
+            <img src="https://placehold.co/600x600/f0e0e0/333333?text=Product" class="card-img-top" alt="Product Image">
+            <div class="card-body">
+                <div class="product-card-colors">
+                    <div class="color-swatch bg-dark"></div>
+                    <div class="color-swatch bg-white"></div>
+                    <div class="color-swatch" style="background-color: #66b3ff;"></div>
+                </div>
+                <h5 class="card-title">Áo Khoác Chống Tia UV Bỏ Túi</h5>
+                <p class="card-text">784.000 VND</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://placehold.co/600x600/e0f0e0/333333?text=Product" class="card-img-top" alt="Product Image">
+            <div class="card-body">
+                <div class="product-card-colors">
+                    <div class="color-swatch bg-dark"></div>
+                    <div class="color-swatch bg-white"></div>
+                    <div class="color-swatch" style="background-color: #ffcc99;"></div>
+                </div>
+                <h5 class="card-title">Áo Khoác Parka Hai Mặt</h5>
+                <p class="card-text">784.000 VND</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://placehold.co/600x600/e0e0f0/333333?text=Product" class="card-img-top" alt="Product Image">
+            <div class="card-body">
+                <div class="product-card-colors">
+                    <div class="color-swatch bg-dark"></div>
+                    <div class="color-swatch bg-white"></div>
+                    <div class="color-swatch" style="background-color: #ccccff;"></div>
+                </div>
+                <h5 class="card-title">Áo Blouson Vải Cotton</h5>
+                <p class="card-text">980.000 VND</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://placehold.co/600x600/e0f0f0/333333?text=Product" class="card-img-top" alt="Product Image">
+            <div class="card-body">
+                <div class="product-card-colors">
+                    <div class="color-swatch bg-dark"></div>
+                    <div class="color-swatch bg-white"></div>
+                    <div class="color-swatch" style="background-color: #99ff99;"></div>
+                </div>
+                <h5 class="card-title">Áo Khoác Nỉ Lông Cừu</h5>
+                <p class="card-text">680.000 VND</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Reference to the specific JavaScript file for the product page -->
+    <script src="~/js/ProductList.js" asp-append-version="true"></script>
+}
+
+@section Styles {
+    <!-- Reference to the specific CSS file for the product page -->
+    <link rel="stylesheet" href="~/css/ProductList.css" asp-append-version="true" />
+}

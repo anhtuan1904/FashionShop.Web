@@ -1,0 +1,1021 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Khách Hàng</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ED1D24;
+        }
+
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            background: #ED1D24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #333;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            padding: 14px 32px;
+            background: none;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+            .tab-btn:hover {
+                color: #ED1D24;
+            }
+
+            .tab-btn.active {
+                color: #ED1D24;
+                border-bottom-color: #ED1D24;
+            }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+            .search-box input {
+                width: 100%;
+                padding: 12px 16px 12px 44px;
+                border: 1px solid #ddd;
+                border-radius: 0;
+                font-size: 14px;
+                transition: border-color 0.2s;
+            }
+
+                .search-box input:focus {
+                    outline: none;
+                    border-color: #ED1D24;
+                }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #ED1D24;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background: #c71a1f;
+            }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+            .btn-secondary:hover {
+                background: #f5f5f5;
+            }
+
+        /* Table */
+        .table-wrapper {
+            background: white;
+            border: 1px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8f8f8;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #555;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        td {
+            padding: 16px;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tbody tr:hover {
+            background: #fafafa;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            font-size: 16px;
+            color: #666;
+            transition: color 0.2s;
+        }
+
+            .icon-btn:hover {
+                color: #ED1D24;
+            }
+
+        .status-badge {
+            padding: 4px 12px;
+            font-size: 12px;
+            border-radius: 2px;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-inactive {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        /* Member level badge */
+        .member-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            font-size: 12px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-weight: 500;
+        }
+
+        .member-badge-standard {
+            background: #f5f5f5;
+            color: #555;
+            border-color: #e0e0e0;
+        }
+
+        .member-badge-vip {
+            background: #fff3e0;
+            color: #e65100;
+            border-color: #ffb74d;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+            .modal.show {
+                display: flex;
+            }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafafa;
+        }
+
+            .modal-header h2 {
+                font-size: 18px;
+                font-weight: 500;
+                letter-spacing: 1px;
+            }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            line-height: 1;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+            .close-btn:hover {
+                color: #ED1D24;
+            }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .required {
+            color: #ED1D24;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 0;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: #ED1D24;
+            }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-footer {
+            padding: 20px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: #fafafa;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        @@media (max-width: 768px) {
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: none;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+
+            .tab-btn {
+                padding: 12px 20px;
+                white-space: nowrap;
+            }
+
+            th, td {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+
+            .modal-footer {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-box">U</div>
+            <h1>QUẢN LÝ KHÁCH HÀNG</h1>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="info">THÔNG TIN KHÁCH HÀNG</button>
+            <button class="tab-btn" data-tab="account">TÀI KHOẢN KHÁCH HÀNG</button>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search" placeholder="Tìm kiếm...">
+            </div>
+            <button class="btn btn-primary" onclick="openModal('add')">
+                ➕ THÊM MỚI
+            </button>
+        </div>
+
+        <!-- Tab: Thông tin khách hàng -->
+        <div class="tab-content active" id="tab-info">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>HỌ TÊN</th>
+                            <th>EMAIL</th>
+                            <th>SỐ ĐIỆN THOẠI</th>
+                            <th>ĐỊA CHỈ</th>
+                            <th>NGÀY TẠO</th>
+                            <th style="text-align: center;">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody id="info-tbody">
+                        <tr>
+                            <td colspan="6" class="empty-state">Đang tải dữ liệu...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab: Tài khoản khách hàng -->
+        <div class="tab-content" id="tab-account">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TÊN ĐĂNG NHẬP</th>
+                            <th>EMAIL</th>
+                            <th>TRẠNG THÁI</th>
+                            <th>ĐĂNG NHẬP CUỐI</th>
+                            <th>HẠNG THÀNH VIÊN</th>
+                            <th style="text-align: center;">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody id="account-tbody">
+                        <tr>
+                            <td colspan="6" class="empty-state">Chưa có dữ liệu</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="customerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">THÊM MỚI KHÁCH HÀNG</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <form id="customerForm" onsubmit="handleSubmit(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="modalMode" value="add" />
+                    <input type="hidden" id="currentTab" value="info" />
+                    <input type="hidden" id="customerId" />
+                    <input type="hidden" id="accountUserId" />
+                    <input type="hidden" id="editingCustomerId">
+                    <input type="hidden" id="editingUserId">
+
+                    <!-- Form thông tin khách hàng -->
+                    <div id="infoForm">
+                        <div class="form-group">
+                            <label class="form-label">Họ tên <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email <span class="required">*</span></label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Số điện thoại <span class="required">*</span></label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Địa chỉ <span class="required">*</span></label>
+                            <textarea class="form-control" id="address" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Form tài khoản -->
+                    <div id="accountForm" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label">Tên đăng nhập <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email <span class="required">*</span></label>
+                            <input type="email" class="form-control" id="accountEmail" required>
+                        </div>
+                        <div class="form-group" id="passwordGroup">
+                            <label class="form-label">Mật khẩu <span class="required">*</span></label>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Trạng thái <span class="required">*</span></label>
+                            <!-- GIÁ TRỊ PHẢI TRÙNG VỚI BACKEND: "Hoạt động" / "Khóa" -->
+                            <select class="form-control" id="status" required>
+                                <option value="Hoạt động">Hoạt động</option>
+                                <option value="Khóa">Khóa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Hạng thành viên</label>
+                            <div id="memberLevelBadge" class="member-badge member-badge-standard">
+                                Thường
+                            </div>
+                            <!-- hidden để gửi về backend, user không sửa được -->
+                            <input type="hidden" id="memberLevel" value="Thường" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">HỦY</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">THÊM MỚI</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const apiBase = '/Admin/api/CustomerApi';
+
+        // --------- LOAD DATA LÚC ĐẦU ---------
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCustomers();
+            loadAccounts();
+
+            // Sự kiện tab
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetTab = btn.dataset.tab;
+
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+
+                    btn.classList.add('active');
+                    document.getElementById(`tab-${targetTab}`).classList.add('active');
+
+                    document.getElementById('currentTab').value = targetTab;
+                    document.getElementById('search').value = '';
+
+                    if (targetTab === 'info') {
+                        loadCustomers();
+                    } else {
+                        loadAccounts();
+                    }
+                });
+            });
+
+            // Tìm kiếm theo tab (gọi server)
+            document.getElementById('search').addEventListener('input', (e) => {
+                const term = e.target.value.trim();
+                const activeTab = document.getElementById('currentTab').value;
+
+                if (activeTab === 'info') {
+                    loadCustomers(term);
+                } else {
+                    loadAccounts(term);
+                }
+            });
+
+            // Đóng modal khi click ra ngoài
+            document.getElementById('customerModal').addEventListener('click', (e) => {
+                if (e.target.id === 'customerModal') {
+                    closeModal();
+                }
+            });
+        });
+
+        // --------- HÀM GỌI API: KHÁCH HÀNG ---------
+        async function loadCustomers(search = '') {
+            try {
+                let url = `${apiBase}/GetCustomers`;
+                if (search) url += `?search=${encodeURIComponent(search)}`;
+
+                const res = await fetch(url, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                    credentials: 'same-origin'
+                });
+
+                if (!res.ok) throw new Error('Không tải được danh sách khách hàng');
+
+                const data = await res.json();
+                const tbody = document.getElementById('info-tbody');
+
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Chưa có dữ liệu</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = data.map(c => `
+                    <tr data-id="${c.id}">
+                        <td>${c.fullName}</td>
+                        <td>${c.email}</td>
+                        <td>${c.phoneNumber ?? ''}</td>
+                        <td>${c.address ?? ''}</td>
+                        <td>${c.createdAt ? new Date(c.createdAt).toLocaleDateString('vi-VN') : ''}</td>
+                        <td style="text-align:center;">
+                            <div class="actions" style="justify-content:center;">
+                                <button type="button" class="icon-btn" onclick="editCustomer(${c.id})" title="Chỉnh sửa">✏️</button>
+                                <button type="button" class="icon-btn" onclick="deleteCustomer(${c.id})" title="Xóa">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                console.error(err);
+                alert(err.message || 'Lỗi tải danh sách khách hàng');
+            }
+        }
+
+        // --------- HÀM GỌI API: TÀI KHOẢN ---------
+        async function loadAccounts(search = '') {
+            try {
+                let url = `${apiBase}/GetAccounts`;
+                if (search) url += `?search=${encodeURIComponent(search)}`;
+
+                const res = await fetch(url, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                    credentials: 'same-origin'
+                });
+
+                if (!res.ok) throw new Error('Không tải được danh sách tài khoản');
+
+                const data = await res.json();
+                const tbody = document.getElementById('account-tbody');
+
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Chưa có dữ liệu</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = data.map(a => `
+                    <tr data-user-id="${a.userId}">
+                        <td>${a.userName}</td>
+                        <td>${a.email}</td>
+                        <td>
+                            <span class="status-badge ${a.status === 'Hoạt động' ? 'status-active' : 'status-inactive'}">
+                                ${a.status}
+                            </span>
+                        </td>
+                        <td>${a.lastLogin ? new Date(a.lastLogin).toLocaleString('vi-VN') : ''}</td>
+                        <td>${a.memberLevel}</td>
+                        <td style="text-align:center;">
+                            <div class="actions" style="justify-content:center;">
+                                <button type="button" class="icon-btn" onclick="editAccount('${a.userId}')" title="Chỉnh sửa">✏️</button>
+                                <button type="button" class="icon-btn" onclick="deleteAccount('${a.userId}')" title="Xóa">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+
+
+                console.error(err);
+                alert(err.message || 'Lỗi tải danh sách tài khoản');
+            }
+        }
+
+        // --------- MODAL: MỞ / ĐÓNG ---------
+        function openModal(mode) {
+            const modal = document.getElementById('customerModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const submitBtn = document.getElementById('submitBtn');
+            const modalMode = document.getElementById('modalMode');
+            const infoForm = document.getElementById('infoForm');
+            const accountForm = document.getElementById('accountForm');
+            const passwordGroup = document.getElementById('passwordGroup');
+            const memberLevelInput = document.getElementById('memberLevel');
+            const memberLevelBadge = document.getElementById('memberLevelBadge');
+
+            // Các control để bật/tắt required
+            const fullName     = document.getElementById('fullName');
+            const email        = document.getElementById('email');
+            const phone        = document.getElementById('phone');
+            const address      = document.getElementById('address');
+            const username     = document.getElementById('username');
+            const accountEmail = document.getElementById('accountEmail');
+            const password     = document.getElementById('password');
+
+            // Nếu thêm mới thì reset form + xóa id đang sửa
+            if (mode === 'add') {
+                document.getElementById('customerForm').reset();
+                document.getElementById('editingCustomerId').value = '';
+                document.getElementById('editingUserId').value = '';
+            }
+
+            const currentTab = document.querySelector('.tab-btn.active').dataset.tab;
+            document.getElementById('currentTab').value = currentTab;
+            modalMode.value = mode;
+
+            // Bật/tắt required theo tab
+            if (currentTab === 'info') {
+                // Chỉ bắt buộc các field thông tin khách hàng
+                fullName.required     = true;
+                email.required        = true;
+                phone.required        = true;
+                address.required      = true;
+
+                username.required     = false;
+                accountEmail.required = false;
+                password.required     = false;
+            } else {
+                // Chỉ bắt buộc các field tài khoản
+                fullName.required     = false;
+                email.required        = false;
+                phone.required        = false;
+                address.required      = false;
+
+                username.required     = true;
+                accountEmail.required = true;
+                password.required     = (mode === 'add');
+            }
+
+            // Hiển thị đúng form + password group
+            if (currentTab === 'info') {
+                infoForm.style.display = 'block';
+                accountForm.style.display = 'none';
+                passwordGroup.style.display = 'none';
+
+                modalTitle.textContent = mode === 'add'
+                    ? 'THÊM MỚI KHÁCH HÀNG'
+                    : 'CHỈNH SỬA KHÁCH HÀNG';
+            } else {
+                infoForm.style.display = 'none';
+                accountForm.style.display = 'block';
+
+                // Thêm mới tài khoản => hiện mật khẩu, sửa => ẩn
+                passwordGroup.style.display = (mode === 'add') ? 'block' : 'none';
+
+                // Nếu đang thêm mới, reset badge về "Thường"
+                if (mode === 'add') {
+                    const level = 'Thường';
+                    memberLevelInput.value = level;
+                    memberLevelBadge.textContent = level;
+                    memberLevelBadge.classList.remove('member-badge-standard', 'member-badge-vip');
+                    memberLevelBadge.classList.add('member-badge-standard');
+                }
+
+                modalTitle.textContent = mode === 'add'
+                    ? 'THÊM MỚI TÀI KHOẢN'
+                    : 'CHỈNH SỬA TÀI KHOẢN';
+            }
+
+            submitBtn.textContent = mode === 'add' ? 'THÊM MỚI' : 'CẬP NHẬT';
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('customerModal').classList.remove('show');
+        }
+
+        // --------- SUBMIT FORM ---------
+        async function handleSubmit(e) {
+            e.preventDefault();
+
+            const mode = document.getElementById('modalMode').value;
+            const currentTab = document.getElementById('currentTab').value;
+
+            if (currentTab === 'info') {
+                // ----- THÔNG TIN KHÁCH HÀNG -----
+                const id = document.getElementById('editingCustomerId').value || null;
+                const body = {
+                    id: id ? parseInt(id) : null,
+                    fullName: document.getElementById('fullName').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phoneNumber: document.getElementById('phone').value.trim(),
+                    address: document.getElementById('address').value.trim()
+                };
+
+                try {
+                    const res = await fetch(`${apiBase}/SaveCustomer`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        credentials: 'same-origin',
+                        body: JSON.stringify(body)
+                    });
+
+                    const data = await res.json().catch(() => ({}));
+
+                    if (!res.ok || data.success === false) {
+                        throw new Error(data.message || 'Lưu khách hàng thất bại');
+                    }
+
+                    alert(mode === 'add' ? 'Thêm khách hàng thành công!' : 'Cập nhật khách hàng thành công!');
+                    closeModal();
+                    loadCustomers();
+                } catch (err) {
+                    console.error(err);
+                    alert(err.message || 'Có lỗi xảy ra khi lưu khách hàng');
+                }
+
+            } else {
+                // ----- TÀI KHOẢN KHÁCH HÀNG -----
+                const userId = document.getElementById('editingUserId').value;
+
+                if (mode === 'add') {
+                    const body = {
+                        userName: document.getElementById('username').value.trim(),
+                        email: document.getElementById('accountEmail').value.trim(),
+                        password: document.getElementById('password').value,
+                        status: document.getElementById('status').value,
+                        memberLevel: document.getElementById('memberLevel').value
+                    };
+
+                    try {
+                        const res = await fetch(`${apiBase}/CreateAccount`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            credentials: 'same-origin',
+                            body: JSON.stringify(body)
+                        });
+
+                        const data = await res.json().catch(() => ({}));
+
+                        if (!res.ok || data.success === false) {
+                            throw new Error(data.message || 'Tạo tài khoản thất bại');
+                        }
+
+                        alert('Tạo tài khoản khách hàng thành công!');
+                        closeModal();
+                        loadAccounts();
+                    } catch (err) {
+                        console.error(err);
+                        alert(err.message || 'Có lỗi xảy ra khi tạo tài khoản');
+                    }
+
+                } else {
+                    // UPDATE TÀI KHOẢN
+                    const body = {
+                        userId: userId,
+                        userName: document.getElementById('username').value.trim(),
+                        email: document.getElementById('accountEmail').value.trim(),
+                        status: document.getElementById('status').value,          // "Hoạt động"/"Khóa"
+                        memberLevel: document.getElementById('memberLevel').value // "Thường"/"VIP"
+                    };
+
+                    try {
+                        const res = await fetch(`${apiBase}/UpdateAccount`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            credentials: 'same-origin',
+                            body: JSON.stringify(body)
+                        });
+
+                        const data = await res.json().catch(() => ({}));
+
+                        if (!res.ok || data.success === false) {
+                            throw new Error(data.message || 'Cập nhật tài khoản thất bại');
+                        }
+
+                        alert('Cập nhật tài khoản khách hàng thành công!');
+                        closeModal();
+                        loadAccounts();
+                    } catch (err) {
+                        console.error(err);
+                        alert(err.message || 'Có lỗi xảy ra khi cập nhật tài khoản');
+                    }
+                }
+            }
+        }
+
+        // --------- EDIT / DELETE: KHÁCH HÀNG ---------
+        function editCustomer(id) {
+            const row = document.querySelector(`#info-tbody tr[data-id="${id}"]`);
+            if (!row) return;
+
+            document.getElementById('editingCustomerId').value = id;
+            document.getElementById('fullName').value = row.children[0].textContent.trim();
+            document.getElementById('email').value = row.children[1].textContent.trim();
+            document.getElementById('phone').value = row.children[2].textContent.trim();
+            document.getElementById('address').value = row.children[3].textContent.trim();
+
+            document.querySelector('.tab-btn[data-tab="info"]').click();
+            openModal('edit');
+        }
+
+        async function deleteCustomer(id) {
+            if (!confirm('Bạn có chắc muốn xóa khách hàng này?')) return;
+
+            try {
+                const res = await fetch(`${apiBase}/DeleteCustomer`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(id) // [FromBody] int id
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok || data.success === false) {
+                    throw new Error(data.message || 'Xóa khách hàng thất bại');
+                }
+
+                alert('Đã xóa khách hàng!');
+                loadCustomers();
+            } catch (err) {
+                console.error(err);
+                alert(err.message || 'Có lỗi xảy ra khi xóa khách hàng');
+            }
+        }
+
+        // --------- EDIT / DELETE: TÀI KHOẢN ---------
+        function editAccount(userId) {
+            const row = document.querySelector(`#account-tbody tr[data-user-id="${userId}"]`);
+            if (!row) return;
+
+            document.getElementById('editingUserId').value = userId;
+            document.getElementById('username').value = row.children[0].textContent.trim();
+            document.getElementById('accountEmail').value = row.children[1].textContent.trim();
+
+            const statusText = row.children[2].innerText.trim();   // "Hoạt động" / "Khóa"
+            document.getElementById('status').value = statusText;
+
+            const levelText = row.children[4].textContent.trim();  // "Thường" / "VIP"
+            const level = levelText || 'Thường';
+
+            const memberLevelInput = document.getElementById('memberLevel');
+            const memberLevelBadge = document.getElementById('memberLevelBadge');
+
+            // gán giá trị hidden + badge
+            memberLevelInput.value = level;
+            memberLevelBadge.textContent = level;
+            memberLevelBadge.classList.remove('member-badge-standard', 'member-badge-vip');
+            memberLevelBadge.classList.add(level === 'VIP' ? 'member-badge-vip' : 'member-badge-standard');
+
+            // Không cho sửa mật khẩu ở màn sửa
+            document.getElementById('passwordGroup').style.display = 'none';
+            document.getElementById('password').required = false;
+
+            document.querySelector('.tab-btn[data-tab="account"]').click();
+            openModal('edit');
+        }
+
+        async function deleteAccount(userId) {
+            if (!confirm('Bạn có chắc muốn xóa tài khoản này?')) return;
+
+            try {
+                const res = await fetch(`${apiBase}/DeleteAccount`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ userId })
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok || data.success === false) {
+                    throw new Error(data.message || 'Xóa tài khoản thất bại');
+                }
+
+                alert('Đã xóa tài khoản khách hàng!');
+                loadAccounts();
+            } catch (err) {
+                console.error(err);
+                alert(err.message || 'Có lỗi xảy ra khi xóa tài khoản');
+            }
+        }
+    </script>
+
+</body>
+</html>

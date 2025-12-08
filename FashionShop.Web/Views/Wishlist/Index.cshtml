@@ -1,0 +1,59 @@
+﻿<div class="flex items-start p-4 border-b border-gray-200">
+    <!-- Cột 1: Hình ảnh và Icon Yêu thích -->
+    <div class="relative flex-shrink-0 w-32 h-40 mr-6">
+        <img src="https://placehold.co/128x160/3CB371/FFFFFF?text=Product"
+             alt="Hình ảnh sản phẩm Áo Thun Cổ Tròn"
+             class="w-full h-full object-cover">
+
+        <!-- Icon Yêu thích màu đỏ, tượng trưng cho sản phẩm đang nằm trong wishlist -->
+        <button class="absolute top-1 left-1 text-red-600 focus:outline-none" aria-label="Đã thêm vào yêu thích">
+            <i class="fas fa-heart text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Cột 2: Thông tin chi tiết sản phẩm -->
+    <div class="flex-grow">
+        <!-- Tên sản phẩm và Nút Xóa -->
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-lg font-bold text-gray-900">DRY-EX Áo Thun Cổ Tròn</h3>
+
+            <!-- Nút Xóa Sản phẩm (dấu X) -->
+            <button class="text-gray-400 hover:text-red-500 transition-colors"
+                    aria-label="Xóa sản phẩm"
+                    onclick="confirmDeleteItem('DRY-EX Áo Thun Cổ Tròn')">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Thông tin chi tiết -->
+        <div class="space-y-1 text-sm text-gray-700">
+            <p><span class="font-medium">Mã sản phẩm:</span> 475360</p>
+            <p><span class="font-medium">Màu sắc:</span> 54 GREEN</p>
+            <p><span class="font-medium">Kích cỡ:</span> Unisex</p>
+            <p class="mt-2 text-gray-500">Sản phẩm được làm từ chất liệu tái chế</p>
+        </div>
+
+        <!-- Giá sản phẩm -->
+        <div class="mt-4">
+            <p class="text-xl font-bold text-gray-900">199.000 VND</p>
+        </div>
+    </div>
+
+    <!-- Cột 3: Nút Thêm vào Giỏ hàng -->
+    <div class="ml-6 flex items-center justify-end">
+        <button class="flex items-center space-x-2 px-4 py-2 text-sm font-semibold rounded-lg border border-gray-800 text-white bg-gray-800 hover:bg-white hover:text-gray-800 transition-all duration-300">
+            <span>THÊM VÀO GIỎ</span>
+            <i class="fas fa-shopping-cart text-base"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+    // Hàm mô phỏng hiển thị hộp thoại xác nhận xóa (Giống như đã làm với Cart)
+    function confirmDeleteItem(productName) {
+        if (confirm(`Bạn có chắc chắn muốn xóa sản phẩm "${productName}" khỏi danh sách yêu thích không?`)) {
+            console.log(`Đã xóa sản phẩm: ${productName}`);
+            // Ở đây bạn sẽ thêm logic gửi yêu cầu AJAX đến Controller để xóa sản phẩm
+        }
+    }
+</script>

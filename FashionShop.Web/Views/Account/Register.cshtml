@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký</title>
+    <!-- Tailwind CSS library -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font Inter -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .required-label::after {
+            content: "*";
+            color: #ef4444;
+            margin-left: 0.25rem;
+        }
+
+        .hover-underline-black:hover {
+            color: #000000;
+            text-decoration-line: underline;
+            text-decoration-color: #000000;
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tùy chỉnh radio button */
+        input[type="radio"]:checked:after {
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            top: -1px;
+            left: -1px;
+            position: relative;
+            background-color: black;
+            content: '';
+            display: inline-block;
+            visibility: visible;
+            border: 2px solid white;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 flex flex-col items-center min-h-screen">
+
+    <!-- Header -->
+    <header class="w-full bg-white px-8 py-4 border-b border-gray-200 fixed top-0 left-0 z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                <img src="~/images/logo/livestyle_logo.png" alt="livestyle Logo 1" style="height: 35px; margin-right: 8px;" />
+                <img src="~/images/logo/livestyle_logo1.png" alt="livestyle Logo 2" style="height: 35px;" />
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Container for register form -->
+    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-xl p-8 flex flex-col mt-28 mb-8">
+
+        <!-- Back to login link -->
+        <a href="/Account/Login" id="back-to-login" class="flex items-center text-gray-500 hover:text-black mb-6 transition-colors duration-200">
+            <i class="fa-solid fa-arrow-left mr-2"></i>
+            <span class="text-sm font-semibold">Trở lại trang Đăng nhập</span>
+        </a>
+
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">TẠO MỘT TÀI KHOẢN</h1>
+        <p class="text-gray-500 text-sm mb-6">
+            Chúng tôi sẽ gửi thư xác nhận đến địa chỉ email được liên kết với tài khoản của bạn.
+        </p>
+
+        <form id="registerForm" class="space-y-6">
+            <!-- Email Section -->
+            <div>
+                <label for="reg-email" class="block text-sm font-bold text-gray-700 mb-1 required-label">ĐỊA CHỈ EMAIL</label>
+                <input type="email" id="reg-email" name="email" placeholder="Nhập email hợp lệ" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-black focus:border-black transition-all duration-200">
+            </div>
+
+            <!-- Password Section -->
+            <div>
+                <label for="reg-password" class="block text-sm font-bold text-gray-700 mb-1 required-label">MẬT KHẨU</label>
+                <input type="password" id="reg-password" name="password" placeholder="Mật khẩu" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-black focus:border-black transition-all duration-200">
+                <p class="text-xs text-gray-500 mt-2">Mật khẩu phải có từ 8 đến 20 kí tự bao gồm cả chữ và số. Có thể sử dụng các ký hiệu sau !#$%^&*()-__+={}[]|:;"'<>,.?/~</p>
+            </div>
+
+            <div class="flex items-center">
+                <input id="show-reg-password-checkbox" name="show-reg-password-checkbox" type="checkbox" class="h-4 w-4 text-black border-gray-300 rounded focus:ring-black">
+                <label for="show-reg-password-checkbox" class="ml-2 block text-sm text-gray-900">Hiện mật khẩu</label>
+            </div>
+
+            <!-- Birthdate Section -->
+            <div>
+                <label for="birthdate" class="block text-sm font-bold text-gray-700 mb-1 required-label">NGÀY SINH</label>
+                <div class="relative">
+                    <input type="date" id="birthdate" name="birthdate" placeholder="dd/mm/yyyy" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-black focus:border-black transition-all duration-200">
+                </div>
+                <p class="text-xs text-gray-500 mt-2">Không thể chỉnh sửa ngày sinh sau khi bạn đăng ký tài khoản.</p>
+            </div>
+
+            <!-- Gender Section -->
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1 required-label">GIỚI TÍNH</label>
+                <div class="flex items-center space-x-6">
+                    <div class="flex items-center">
+                        <input id="gender-male" name="gender" type="radio" value="male" class="h-4 w-4 text-black border-gray-300 focus:ring-black" checked>
+                        <label for="gender-male" class="ml-2 block text-sm text-gray-900">Nam</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="gender-female" name="gender" type="radio" value="female" class="h-4 w-4 text-black border-gray-300 focus:ring-black">
+                        <label for="gender-female" class="ml-2 block text-sm text-gray-900">Nữ</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="gender-other" name="gender" type="radio" value="other" class="h-4 w-4 text-black border-gray-300 focus:ring-black">
+                        <label for="gender-other" class="ml-2 block text-sm text-gray-900">Bỏ Chọn</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketing Consent Sections -->
+            <div>
+                <h2 class="text-lg font-bold text-gray-900 mb-2">XÁC NHẬN ĐĂNG KÝ</h2>
+                <p class="text-gray-500 text-sm mb-4">
+                    Bằng cách tạo tài khoản, bạn đồng ý với chính sách bảo mật và điều khoản sử dụng của UNIQLO
+                </p>
+                <div class="flex items-center mb-2">
+                    <input id="agree-terms" name="agree-terms" type="checkbox" required class="h-4 w-4 text-black border-gray-300 rounded focus:ring-black">
+                    <label for="agree-terms" class="ml-2 block text-sm text-gray-900">
+                        Tôi đồng ý với
+                        <a href="#" class="text-blue-600 hover:underline">ĐIỀU KHOẢN SỬ DỤNG</a> và
+                        <a href="#" class="text-blue-600 hover:underline">CHÍNH SÁCH BẢO MẬT</a> của UNIQLO
+                    </label>
+                </div>
+                <p class="text-gray-500 text-sm mb-4">
+                    (Bạn có thể lựa chọn các mục tiếp thị mà bạn muốn nhận ở phần "Tin nhắn văn bản và cài đặt riêng" trong mục cài đặt)
+                </p>
+                <div class="flex items-center mb-2">
+                    <input id="marketing-sms" name="marketing-sms" type="checkbox" class="h-4 w-4 text-black border-gray-300 rounded focus:ring-black">
+                    <label for="marketing-sms" class="ml-2 block text-sm text-gray-900">
+                        Tôi đồng ý nhận tin nhắn văn bản và các thông báo khác.
+                    </label>
+                </div>
+                <div class="flex items-center">
+                    <input id="marketing-email" name="marketing-email" type="checkbox" class="h-4 w-4 text-black border-gray-300 rounded focus:ring-black">
+                    <label for="marketing-email" class="ml-2 block text-sm text-gray-900">
+                        Tôi đồng ý nhận email từ UNIQLO.
+                    </label>
+                </div>
+            </div>
+
+            <!-- Register Button -->
+            <button type="submit" class="w-full py-3 px-4 rounded-xl shadow-md text-lg font-semibold text-white bg-gray-800 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-600 transition-all duration-300 btn-hover">
+                ĐĂNG KÝ
+            </button>
+        </form>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Toggle password visibility for register form
+            const registerPasswordInput = document.getElementById('reg-password');
+            const registerShowPasswordCheckbox = document.getElementById('show-reg-password-checkbox');
+            if (registerShowPasswordCheckbox && registerPasswordInput) {
+                registerShowPasswordCheckbox.addEventListener('change', () => {
+                    if (registerShowPasswordCheckbox.checked) {
+                        registerPasswordInput.setAttribute('type', 'text');
+                    } else {
+                        registerPasswordInput.setAttribute('type', 'password');
+                    }
+                });
+            }
+
+            // Handle form submission (for demo purposes)
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    console.log('Form Đăng ký đã được gửi.');
+                    // Thêm logic xử lý đăng ký tại đây
+                });
+            }
+
+            // Ẩn header khi trang này được tải
+            const headerElement = document.getElementById('HideHeader');
+            if (headerElement) {
+                headerElement.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

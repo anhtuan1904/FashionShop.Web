@@ -1,0 +1,43 @@
+﻿@model List<FashionShop.Web.Models.Banner>
+
+@{
+    ViewData["Title"] = "Trang Chủ";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/homepage.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/homepage.js" asp-append-version="true"></script>
+}
+
+<div id="dynamic-banner-area" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner" id="mainCarousel">
+        <!-- Carousel items will be dynamically added here by homepage.js. -->
+        <div class="carousel-item active">
+            <div class="carousel-caption d-none d-md-block">
+                <!-- Các phần tử này sẽ được homepage.js cập nhật -->
+                <h5></h5>
+                <p class="lead"></p>
+                <p class="banner-description"></p>
+                <p class="price-text"></p>
+                <span class="new-arrival-tag" style="display: none;">Hàng mới về</span>
+                <a href="#" class="btn btn-primary" style="display: none;"></a>
+            </div>
+        </div>
+    </div>
+    <!-- Các nút điều hướng và chỉ số sẽ được homepage.js thêm vào động -->
+    <div class="bottom-nav-icons d-flex justify-content-center">
+        <a href="#" class="nav-icon-circle active">
+            <i class="fas fa-home"></i>
+        </a>
+        <a href="#" class="nav-icon-circle">
+            <i class="fas fa-search"></i>
+        </a>
+        <a href="/Account/Login" class="nav-icon-circle">
+            <i class="fas fa-user"></i>
+        </a>
+    </div>
+</div>

@@ -1,0 +1,521 @@
+﻿@{
+    ViewBag.Title = "Tạo phiếu nhập hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";  
+    var importUrl = Url.Action("Import", "StockApi", new { area = "Admin" });
+}
+
+
+<style>
+    /* ====== BASE ====== */
+    body {
+        font-family: "Helvetica Neue", Arial, "Hiragino Sans", sans-serif;
+        background: #fafafa;
+    }
+
+    /* ====== CONTAINER ====== */
+    .stock-import-wrapper {
+        padding: 32px 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* ====== CARD ====== */
+    .stock-import-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        padding: 0;
+        margin-bottom: 24px;
+    }
+
+    /* Header */
+    .stock-import-header {
+        padding: 24px 32px;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fafafa;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stock-import-title {
+        font-size: 24px;
+        font-weight: 500;
+        margin: 0 0 4px 0;
+        color: #000000;
+        letter-spacing: 0.3px;
+    }
+
+    .stock-import-subtitle {
+        font-size: 13px;
+        color: #666666;
+        font-weight: 300;
+        margin: 0;
+    }
+
+    .stock-import-close {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e5e5e5;
+        background: #ffffff;
+        color: #666666;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+        .stock-import-close:hover {
+            background: #000000;
+            color: #ffffff;
+            border-color: #000000;
+        }
+
+    /* Body */
+    .stock-import-body {
+        padding: 32px;
+    }
+
+    /* Form Section */
+    .form-section {
+        margin-bottom: 32px;
+    }
+
+    .form-section-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #000000;
+        letter-spacing: 0.3px;
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 8px;
+    }
+
+    .form-label {
+        font-size: 12px;
+        color: #666666;
+        margin-bottom: 6px;
+        font-weight: 400;
+        letter-spacing: 0.3px;
+    }
+
+    .form-control-uniqlo {
+        border: 1px solid #e5e5e5;
+        padding: 10px 12px;
+        font-size: 14px;
+        color: #333333;
+        transition: all 0.2s;
+        font-weight: 300;
+    }
+
+        .form-control-uniqlo:focus {
+            outline: none;
+            border-color: #000000;
+            box-shadow: none;
+        }
+
+        .form-control-uniqlo:disabled {
+            background: #fafafa;
+            color: #999999;
+        }
+
+    /* Table */
+    .stock-table-wrapper {
+        border: 1px solid #e5e5e5;
+        margin-bottom: 20px;
+        overflow-x: auto;
+    }
+
+    .stock-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+        .stock-table thead {
+            background: #fafafa;
+        }
+
+        .stock-table th {
+            padding: 12px 10px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e5e5e5;
+            white-space: nowrap;
+        }
+
+        .stock-table td {
+            padding: 10px;
+            font-size: 13px;
+            color: #333333;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .stock-table input.form-control-uniqlo {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 13px;
+        }
+
+        .stock-table .item-total {
+            font-weight: 500;
+            color: #000000;
+        }
+
+    .btn-remove-row {
+        background: none;
+        border: none;
+        color: #d32f2f;
+        cursor: pointer;
+        padding: 4px 8px;
+        transition: color 0.2s;
+    }
+
+        .btn-remove-row:hover {
+            color: #b71c1c;
+        }
+
+    /* Add Button */
+    .btn-add-product {
+        background: #ffffff;
+        border: 1px solid #000000;
+        color: #000000;
+        padding: 10px 20px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-add-product:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+    /* Total Summary */
+    .total-summary {
+        background: #fafafa;
+        padding: 20px 24px;
+        border: 1px solid #e5e5e5;
+        margin-bottom: 20px;
+    }
+
+    .total-label {
+        font-size: 12px;
+        color: #666666;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .total-amount {
+        font-size: 28px;
+        font-weight: 400;
+        color: #000000;
+        letter-spacing: 0.5px;
+    }
+
+    /* Footer Actions */
+    .stock-import-footer {
+        padding: 24px 32px;
+        border-top: 1px solid #e5e5e5;
+        background: #fafafa;
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-uniqlo {
+        flex: 1;
+        padding: 14px 24px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-uniqlo-primary {
+        background: #000000;
+        color: #ffffff;
+    }
+
+        .btn-uniqlo-primary:hover {
+            background: #333333;
+        }
+
+    .btn-uniqlo-secondary {
+        background: #ffffff;
+        color: #333333;
+        border: 1px solid #e5e5e5;
+    }
+
+        .btn-uniqlo-secondary:hover {
+            background: #fafafa;
+            border-color: #000000;
+        }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .stock-import-wrapper {
+            padding: 16px 12px;
+        }
+
+        .stock-import-header,
+        .stock-import-body,
+        .stock-import-footer {
+            padding: 16px;
+        }
+
+        .stock-import-title {
+            font-size: 20px;
+        }
+
+        .stock-import-footer {
+            flex-direction: column;
+        }
+
+        .total-amount {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<div class="stock-import-wrapper">
+    <div class="stock-import-card">
+        <!-- Header -->
+        <div class="stock-import-header">
+            <div>
+                <h1 class="stock-import-title">Tạo phiếu nhập hàng</h1>
+                <p class="stock-import-subtitle">Nhập hàng từ nhà cung cấp vào kho</p>
+            </div>
+            <button type="button" class="stock-import-close"
+                    onclick="window.location.href='@Url.Action("Index", "Stock", new { area = "Admin" })'">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="stock-import-body">
+            <!-- Thông tin chung -->
+            <div class="form-section">
+                <h2 class="form-section-title">Thông tin phiếu nhập</h2>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Loại phiếu</label>
+                        <input type="text" class="form-control form-control-uniqlo" value="Nhập hàng" disabled />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Ngày nhập</label>
+                        <input id="createdDate" type="date" class="form-control form-control-uniqlo" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Người tạo</label>
+                        <input id="createdBy" type="text" class="form-control form-control-uniqlo" value="Admin" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách sản phẩm -->
+            <div class="form-section">
+                <h2 class="form-section-title">Danh sách sản phẩm nhập</h2>
+
+                <div class="stock-table-wrapper">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%">Mã biến thể</th>
+                                <th style="width: 15%">Đơn vị tính</th>
+                                <th style="width: 15%" class="text-end">Số lượng</th>
+                                <th style="width: 20%" class="text-end">Đơn giá</th>
+                                <th style="width: 15%" class="text-end">Thành tiền</th>
+                                <th style="width: 5%"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsBody">
+                            <!-- Rows will be added by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" class="btn-add-product" onclick="addItemRow()">
+                    <i class="fas fa-plus"></i>
+                    Thêm sản phẩm
+                </button>
+            </div>
+
+            <!-- Tổng giá trị -->
+            <div class="total-summary">
+                <div class="total-label">Tổng giá trị phiếu nhập</div>
+                <div class="total-amount">
+                    <span id="grandTotalText">0</span> đ
+                </div>
+            </div>
+
+            <!-- Ghi chú -->
+            <div class="form-section">
+                <label class="form-label">Ghi chú</label>
+                <textarea id="note" rows="3" class="form-control form-control-uniqlo"
+                          placeholder="Nhập ghi chú về phiếu nhập (tùy chọn)"></textarea>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="stock-import-footer">
+            <button type="button" class="btn-uniqlo btn-uniqlo-primary" onclick="submitImport()">
+                <i class="fas fa-save"></i> Lưu phiếu nhập
+            </button>
+            <button type="button" class="btn-uniqlo btn-uniqlo-secondary"
+                    onclick="window.location.href='@Url.Action("Index", "Stock", new { area = "Admin" })'">
+                Hủy bỏ
+            </button>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        const importUrl = '@importUrl';
+
+        function formatNumber(value) {
+            if (isNaN(value)) return "0";
+            return value.toLocaleString('vi-VN');
+        }
+
+        function addItemRow() {
+            const tbody = document.getElementById("itemsBody");
+            const tr = document.createElement("tr");
+
+            tr.innerHTML = `
+                <td>
+                    <input class="form-control form-control-uniqlo item-variant-id"
+                           type="number" min="1"
+                           placeholder="Nhập mã biến thể" />
+                </td>
+                <td>
+                    <input class="form-control form-control-uniqlo item-unit"
+                           placeholder="Cái" value="Cái" />
+                </td>
+                <td class="text-end">
+                    <input type="number" min="1" value="1"
+                           class="form-control form-control-uniqlo text-end item-qty"
+                           oninput="recalcRow(this)" />
+                </td>
+                <td class="text-end">
+                    <input type="number" min="0" step="1000" value="0"
+                           class="form-control form-control-uniqlo text-end item-price"
+                           oninput="recalcRow(this)" />
+                </td>
+                <td class="text-end">
+                    <span class="item-total">0</span>
+                </td>
+                <td class="text-center">
+                    <button type="button" class="btn-remove-row" onclick="removeRow(this)">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+            recalcAll();
+        }
+
+        function removeRow(btn) {
+            const tr = btn.closest("tr");
+            if (document.querySelectorAll("#itemsBody tr").length > 1) {
+                tr.remove();
+                recalcAll();
+            } else {
+                alert("Cần ít nhất 1 sản phẩm trong phiếu nhập");
+            }
+        }
+
+        function recalcRow(input) {
+            const tr = input.closest("tr");
+            const qty = parseFloat(tr.querySelector(".item-qty").value) || 0;
+            const price = parseFloat(tr.querySelector(".item-price").value) || 0;
+            const total = qty * price;
+            tr.querySelector(".item-total").innerText = formatNumber(total);
+            recalcAll();
+        }
+
+        function recalcAll() {
+            let grand = 0;
+            document.querySelectorAll("#itemsBody tr").forEach(tr => {
+                const qty = parseFloat(tr.querySelector(".item-qty").value) || 0;
+                const price = parseFloat(tr.querySelector(".item-price").value) || 0;
+                grand += qty * price;
+            });
+            document.getElementById("grandTotalText").innerText = formatNumber(grand);
+        }
+
+        async function submitImport() {
+            const createdBy = document.getElementById("createdBy").value.trim() || "Admin";
+            const note = document.getElementById("note").value.trim();
+
+            const items = [];
+            document.querySelectorAll("#itemsBody tr").forEach(tr => {
+                const variantId = parseInt(tr.querySelector(".item-variant-id").value || "0");
+                const qty = parseInt(tr.querySelector(".item-qty").value || "0");
+                const price = parseFloat(tr.querySelector(".item-price").value || "0");
+
+                if (variantId > 0 && qty > 0) {
+                    items.push({
+                        productVariantId: variantId,
+                        quantity: qty,
+                        unitPrice: price
+                    });
+                }
+            });
+
+            if (items.length === 0) {
+                alert("Vui lòng thêm ít nhất 1 sản phẩm hợp lệ");
+                return;
+            }
+
+            const payload = {
+                supplierId: 1, // Có thể thêm dropdown để chọn supplier
+                createdBy: createdBy,
+                note: note,
+                items: items
+            };
+
+            try {
+                const res = await fetch(importUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    alert(`✓ Lưu phiếu nhập thành công!\nMã phiếu: ${data.id}`);
+                    window.location.href = '@Url.Action("Index", "Stock", new { area = "Admin" })';
+                } else {
+                    alert(`✗ Lỗi: ${data.message || "Không xác định"}`);
+                }
+            } catch (e) {
+                console.error(e);
+                alert("✗ Đã xảy ra lỗi khi lưu phiếu nhập");
+            }
+        }
+
+        // Khởi tạo
+        (function init() {
+            const today = new Date().toISOString().split("T")[0];
+            document.getElementById("createdDate").value = today;
+            addItemRow();
+        })();
+    </script>
+}
